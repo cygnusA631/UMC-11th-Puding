@@ -1,0 +1,28 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/members'
+order: 2000
+auth:
+  type: noauth
+headers:
+- key: Content-Type
+  value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{emailB}}",
+      "password": "{{password}}",
+      "nickname": "{{nicknameB}}"
+    }
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test('HTTP 201', () => pm.response.to.have.status(201));
+    const b = pm.response.json();
+    pm.test('code COMMON201', () => pm.expect(b.code).to.eql('COMMON201'));
+    pm.test('common response fields', () => pm.expect(Object.keys(b).sort()).to.eql(['code','isSuccess','message','result']));
+    pm.test('isSuccess', () => pm.expect(b.isSuccess).to.eql(true));
+    pm.test('password excluded', () => pm.expect(b.result).not.to.have.property('password'));
+    pm.collectionVariables.set('memberIdB',b.result.memberId);

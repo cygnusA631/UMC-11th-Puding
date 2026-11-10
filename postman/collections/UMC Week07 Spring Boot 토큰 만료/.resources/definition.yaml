@@ -1,0 +1,20 @@
+$kind: collection
+name: UMC Week07 Spring Boot 토큰 만료
+description: 서버 JWT_ACCESS_EXPIRATION=60, JWT_CLOCK_SKEW_SECONDS=0으로 시작한 뒤 실행합니다. 합성 회원 생성,
+  로그인, 만료 전200,62초 대기,만료후401 AUTH401_4,미전송401 AUTH401_2를 확인합니다. 비밀번호와 토큰은 파일에 저장하지
+  않습니다.
+variables:
+- key: baseUrl
+  value: http://localhost:8087
+- key: expiryWaitMs
+  value: '62000'
+- key: email
+  value: ''
+- key: password
+  value: ''
+- key: nickname
+  value: ''
+- key: token
+  value: ''
+- key: successAt
+  value: ''

@@ -1,1 +1,8 @@
 .DS_Store
+
+# Local package cache
+.pnpm-store/
+
+# Personal machine maintenance scripts
+/adobe-cleanup-final-2026-10-06.sh
+/adobe-removal-2026-10-06.sh

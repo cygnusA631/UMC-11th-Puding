@@ -1,0 +1,239 @@
+{
+  "info": {
+    "name": "UMC Week07 Spring Boot 토큰 만료",
+    "description": "서버 JWT_ACCESS_EXPIRATION=60, JWT_CLOCK_SKEW_SECONDS=0으로 시작한 뒤 실행합니다. 합성 회원 생성, 로그인, 만료 전200,62초 대기,만료후401 AUTH401_4,미전송401 AUTH401_2를 확인합니다. 비밀번호와 토큰은 파일에 저장하지 않습니다.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8087"
+    },
+    {
+      "key": "expiryWaitMs",
+      "value": "62000"
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "nickname",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "successAt",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 만료 검증 회원 가입",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/members",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"nickname\": \"{{nickname}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const tag=String(Date.now()).slice(-9);",
+              "pm.collectionVariables.set('email','expiry7_'+tag+'@example.com');",
+              "pm.collectionVariables.set('nickname','만료'+tag);",
+              "pm.collectionVariables.set('password','Aa1!'+pm.variables.replaceIn('{{$guid}}'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const b=pm.response.json();",
+              "pm.test('code COMMON201', () => pm.expect(b.code).to.eql('COMMON201'));",
+              "pm.test('common response fields', () => pm.expect(Object.keys(b).sort()).to.eql(['code','isSuccess','message','result']));",
+              "pm.test('isSuccess', () => pm.expect(b.isSuccess).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 60초 토큰 로그인",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const b=pm.response.json();",
+              "pm.test('code COMMON200', () => pm.expect(b.code).to.eql('COMMON200'));",
+              "pm.test('common response fields', () => pm.expect(Object.keys(b).sort()).to.eql(['code','isSuccess','message','result']));",
+              "pm.test('isSuccess', () => pm.expect(b.isSuccess).to.eql(true));",
+              "pm.collectionVariables.set('token', b.result.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 만료 전 정상 조회",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/members/me",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const b=pm.response.json();",
+              "pm.test('code COMMON200', () => pm.expect(b.code).to.eql('COMMON200'));",
+              "pm.test('common response fields', () => pm.expect(Object.keys(b).sort()).to.eql(['code','isSuccess','message','result']));",
+              "pm.test('isSuccess', () => pm.expect(b.isSuccess).to.eql(true));",
+              "pm.collectionVariables.set('successAt', String(Date.now()));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 62초 후 만료 401",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/members/me",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "setTimeout(function () {}, Number(pm.variables.get('expiryWaitMs')));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "const b=pm.response.json();",
+              "pm.test('code AUTH401_4', () => pm.expect(b.code).to.eql('AUTH401_4'));",
+              "pm.test('common response fields', () => pm.expect(Object.keys(b).sort()).to.eql(['code','isSuccess','message','result']));",
+              "pm.test('isSuccess', () => pm.expect(b.isSuccess).to.eql(false));",
+              "pm.test('Bearer challenge', () => pm.expect(pm.response.headers.get('WWW-Authenticate')).to.include('Bearer'));",
+              "pm.test('failure result null', () => pm.expect(b.result).to.eql(null));",
+              "pm.test('waited at least 60 seconds', () => pm.expect(Date.now()-Number(pm.collectionVariables.get('successAt'))).to.be.at.least(60000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 미전송 토큰과 구분 401",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/members/me",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "const b=pm.response.json();",
+              "pm.test('code AUTH401_2', () => pm.expect(b.code).to.eql('AUTH401_2'));",
+              "pm.test('common response fields', () => pm.expect(Object.keys(b).sort()).to.eql(['code','isSuccess','message','result']));",
+              "pm.test('isSuccess', () => pm.expect(b.isSuccess).to.eql(false));",
+              "pm.test('Bearer challenge', () => pm.expect(pm.response.headers.get('WWW-Authenticate')).to.include('Bearer'));",
+              "pm.test('failure result null', () => pm.expect(b.result).to.eql(null));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

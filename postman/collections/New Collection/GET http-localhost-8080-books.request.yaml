@@ -1,5 +1,5 @@
 $kind: http-request
-name: POST http://localhost:8080/rentals
+name: GET http://localhost:8080/books
 description: ""
 url: http://localhost:8080/rentals
 method: POST

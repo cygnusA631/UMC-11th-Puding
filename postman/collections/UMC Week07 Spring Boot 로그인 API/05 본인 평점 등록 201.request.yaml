@@ -1,0 +1,32 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/ratings'
+order: 5000
+auth:
+  type: bearer
+  credentials:
+  - key: token
+    value: '{{tokenA}}'
+headers:
+- key: Content-Type
+  value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "movieId": 550,
+      "score": 5,
+      "comment": "7주차 인증 인가 검증"
+    }
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test('HTTP 201', () => pm.response.to.have.status(201));
+    const b = pm.response.json();
+    pm.test('code COMMON201', () => pm.expect(b.code).to.eql('COMMON201'));
+    pm.test('common response fields', () => pm.expect(Object.keys(b).sort()).to.eql(['code','isSuccess','message','result']));
+    pm.test('isSuccess', () => pm.expect(b.isSuccess).to.eql(true));
+    pm.test('ratingId returned', () => pm.expect(b.result.ratingId).to.be.a('number'));
+    pm.test('memberId absent from request', () => pm.expect(JSON.parse(pm.request.body.raw)).not.to.have.property('memberId'));
+    pm.collectionVariables.set('ratingId', b.result.ratingId);

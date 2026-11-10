@@ -1,0 +1,45 @@
+{
+  "dataSource": "local mock fixtures, NOT live TMDB",
+  "checks": [
+    {
+      "name": "Missing token rejects before sending a request",
+      "passed": true
+    },
+    {
+      "name": "Pure fetch popular request includes query and Bearer header",
+      "passed": true
+    },
+    {
+      "name": "ky popular response uses results and page metadata",
+      "passed": true
+    },
+    {
+      "name": "Search preserves Korean and reserved characters in the query",
+      "passed": true
+    },
+    {
+      "name": "Empty search result is a successful empty results array",
+      "passed": true
+    },
+    {
+      "name": "Detail handles nullable images and runtime",
+      "passed": true
+    },
+    {
+      "name": "Detail 404 is distinguished from other request failures",
+      "passed": true
+    },
+    {
+      "name": "Pure fetch HTTP 401 rejects through response.ok handling",
+      "passed": true
+    },
+    {
+      "name": "Invalid movie ID is rejected without an HTTP request",
+      "passed": true
+    },
+    {
+      "name": "AbortSignal cancels a pending ky request",
+      "passed": true
+    }
+  ]
+}

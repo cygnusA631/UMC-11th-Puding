@@ -1,0 +1,98 @@
+{
+  "verifiedAt": "2026-10-28 Asia/Seoul",
+  "dataSource": "live TMDB API",
+  "credentials": "Read from ignored .env.local; not persisted",
+  "checks": [
+    {
+      "name": "Live popular page1",
+      "url": "https://api.themoviedb.org/3/movie/popular?language=ko-KR&page=1",
+      "status": 200,
+      "page": 1,
+      "count": 20,
+      "total_results": 20001,
+      "sample": [
+        {
+          "id": 969681,
+          "title": "스파이더맨: 브랜드 뉴 데이"
+        },
+        {
+          "id": 1058424,
+          "title": "호프"
+        },
+        {
+          "id": 1101412,
+          "title": "폴2: 데드포인트"
+        }
+      ]
+    },
+    {
+      "name": "Live popular page2",
+      "url": "https://api.themoviedb.org/3/movie/popular?language=ko-KR&page=2",
+      "status": 200,
+      "page": 2,
+      "count": 20,
+      "total_results": 20001,
+      "sample": [
+        {
+          "id": 1153576,
+          "title": "스트리트 파이터"
+        },
+        {
+          "id": 1294189,
+          "title": "더 몽구스"
+        },
+        {
+          "id": 1236045,
+          "title": "짐승들"
+        }
+      ]
+    },
+    {
+      "name": "Live Korean search",
+      "url": "https://api.themoviedb.org/3/search/movie?query=%EC%9D%B8%EC%85%89%EC%85%98&language=ko-KR&include_adult=false&page=1",
+      "status": 200,
+      "page": 1,
+      "count": 3,
+      "total_results": 3,
+      "sample": [
+        {
+          "id": 27205,
+          "title": "인셉션"
+        },
+        {
+          "id": 64956,
+          "title": "인셉션: 코볼사의 일"
+        },
+        {
+          "id": 329013,
+          "title": "III"
+        }
+      ]
+    },
+    {
+      "name": "Live empty search",
+      "url": "https://api.themoviedb.org/3/search/movie?query=__umc_week05_no_results_20261028_4f891e__&language=ko-KR&include_adult=false&page=1",
+      "status": 200,
+      "page": 1,
+      "count": 0,
+      "total_results": 0,
+      "sample": []
+    },
+    {
+      "name": "Live movie detail",
+      "url": "https://api.themoviedb.org/3/movie/969681?language=ko-KR",
+      "status": 200,
+      "id": 969681,
+      "title": "스파이더맨: 브랜드 뉴 데이",
+      "runtime": 145,
+      "hasPoster": true
+    },
+    {
+      "name": "Live detail404",
+      "url": "https://api.themoviedb.org/3/movie/9999999999?language=ko-KR",
+      "status": 404,
+      "errorCode": 34,
+      "message": "The resource you requested could not be found."
+    }
+  ]
+}

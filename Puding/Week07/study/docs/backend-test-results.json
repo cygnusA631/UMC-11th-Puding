@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-10",
+  "timezone": "Asia/Seoul",
+  "command": "./gradlew test --no-daemon",
+  "exit_code": 0,
+  "total_tests": 17,
+  "total_failures": 0,
+  "database": "umc_movie_week07",
+  "evidence": "12 real MySQL MockMvc integration tests and5 deterministic-clock JWT unit tests",
+  "suites": [
+    {
+      "suite": "com.umc.movie.JwtUtilTests",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 0.011,
+      "test_names": [
+        "malformedUnsignedMissingExpiryAndInvalidSubjectsAreRejected()",
+        "invalidConfigurationFailsAtStartup()",
+        "tamperedPayloadAndDifferentSigningKeyAreRejected()",
+        "validTokenHasSubjectEmailAndSixtySecondTtl()",
+        "expiryAfterSixtySecondsHasDistinctAuth4014()"
+      ]
+    },
+    {
+      "suite": "com.umc.movie.MovieAuthApiIntegrationTests",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 4.295,
+      "test_names": [
+        "tamperedPayloadIsRejectedBeforeController()",
+        "signupBcryptLimitAndPublicReadCompatibilityRemain()",
+        "ratingValidationRejectsFractionalOutOfRangeAndInvalidIds()",
+        "loginValidatesPresenceWithoutApplyingSignupPasswordPolicy()",
+        "workbookNineStepsCompleteWithExactStatusCodesAndOwnership()",
+        "nicknameUpdateAllowsUnchangedButRejectsOtherMemberAndInvalidValues()",
+        "missingWrongSchemeMalformedAndExpiredTokensAreDistinct()",
+        "corsPreflightAllowsAuthorizationWithoutToken()",
+        "wrongEmailAndWrongPasswordHaveIdenticalFailureResponse()",
+        "otherMemberCannotDeleteAndFailedWritesLeaveDataUnchanged()",
+        "memberIdInBodyCannotOverrideTokenIdentityAndLegacyWritePathIsGone()",
+        "loginMemberResolverReturnsOnlyOwnPublicInfo()"
+      ]
+    }
+  ],
+  "screenshots_attached": false,
+  "jwt_io_inspected": false
+}

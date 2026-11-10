@@ -1,0 +1,6 @@
+name: UMC Week07 Local
+values:
+- key: baseUrl
+  value: http://localhost:8087
+  enabled: true
+  type: default

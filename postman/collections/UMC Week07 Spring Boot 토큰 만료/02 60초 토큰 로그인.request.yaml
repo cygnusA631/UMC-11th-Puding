@@ -1,0 +1,26 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/auth/login'
+order: 2000
+auth:
+  type: noauth
+headers:
+- key: Content-Type
+  value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{email}}",
+      "password": "{{password}}"
+    }
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test('HTTP 200', () => pm.response.to.have.status(200));
+    const b=pm.response.json();
+    pm.test('code COMMON200', () => pm.expect(b.code).to.eql('COMMON200'));
+    pm.test('common response fields', () => pm.expect(Object.keys(b).sort()).to.eql(['code','isSuccess','message','result']));
+    pm.test('isSuccess', () => pm.expect(b.isSuccess).to.eql(true));
+    pm.collectionVariables.set('token', b.result.accessToken);

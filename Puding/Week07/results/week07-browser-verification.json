@@ -1,0 +1,232 @@
+{
+  "verifiedAt": "2026-11-10T04:52:20.071Z",
+  "timezone": "Asia/Seoul",
+  "success": true,
+  "dataSource": "Actual member API; read-only availability preflight passed; no simulated API responses. Database internals are not asserted by this browser report.",
+  "backendPreflight": {
+    "checkedAt": "2026-11-10T04:52:17.193Z",
+    "url": "http://127.0.0.1:8080/members/email/week7-health-86336745%40example.com",
+    "success": true,
+    "status": 200,
+    "availableIsBoolean": true
+  },
+  "checks": [
+    {
+      "name": "실제 회원 API 사전 확인: 중복 확인 응답과 연결 상태",
+      "passed": true,
+      "evidence": {
+        "checkedAt": "2026-11-10T04:52:17.193Z",
+        "url": "http://127.0.0.1:8080/members/email/week7-health-86336745%40example.com",
+        "success": true,
+        "status": 200,
+        "availableIsBoolean": true
+      }
+    },
+    {
+      "name": "로그인 화면: 제어 입력과 마스킹, 실제 인증 요청 없음",
+      "passed": true,
+      "evidence": {
+        "apiRequests": 0,
+        "passwordMasked": true
+      }
+    },
+    {
+      "name": "내 정보: 수정 취소, 저장값 반영과 같은 탭 새로고침 유지",
+      "passed": true,
+      "evidence": {
+        "persistedAcrossReload": true,
+        "apiRequests": 0,
+        "storage": "same-tab sessionStorage UI data"
+      }
+    },
+    {
+      "name": "회원가입 형식 검증: 오류 표시와 제출 차단",
+      "passed": true
+    },
+    {
+      "name": "중복 확인: 늦은 응답 무시 및 입력 수정 시 확인 결과 초기화",
+      "passed": true,
+      "evidence": {
+        "realRequestDelayedAtBrowser": true,
+        "staleResultApplied": false
+      }
+    },
+    {
+      "name": "실제 회원가입 201: 요청 중 잠금, 중복 제출 차단, 비밀번호 확인 제외",
+      "passed": true,
+      "evidence": {
+        "status": 201,
+        "postCount": 1,
+        "bodyKeys": [
+          "email",
+          "nickname",
+          "password"
+        ],
+        "responseHasPassword": false
+      }
+    },
+    {
+      "name": "이미 등록된 이메일·닉네임의 available:false와 제출 차단",
+      "passed": true
+    },
+    {
+      "name": "실제 409 충돌 후 입력 유지, 새 값 확인과 재시도로 201 복구",
+      "passed": true,
+      "evidence": {
+        "conflictStatus": 409,
+        "code": "MEMBER4091",
+        "message": "이미 사용 중인 이메일입니다.",
+        "retryStatus": 201,
+        "retainedInputs": true
+      }
+    },
+    {
+      "name": "오프라인 중복 확인 실패 안내와 온라인 재시도 복구",
+      "passed": true,
+      "evidence": {
+        "fault": "Chrome context offline; no fake response",
+        "retryRecovered": true
+      }
+    },
+    {
+      "name": "390px 모바일에서 로그인·회원가입·내 정보 화면 가로 넘침 없음",
+      "passed": true
+    },
+    {
+      "name": "브라우저 미처리 런타임 오류 없음",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "pathname": "/api/members/email/week7-s86336745%40example.com",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "pathname": "/api/members/email/week7-s86336745%40example.com",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "pathname": "/api/members/nickname/s86336745",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "pathname": "/api/members/nickname/s86336745",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "pathname": "/api/members",
+      "status": 201,
+      "bodyKeys": [
+        "email",
+        "nickname",
+        "password"
+      ],
+      "email": "week7-s86336745@example.com",
+      "nickname": "s86336745"
+    },
+    {
+      "method": "GET",
+      "pathname": "/api/members/email/week7-s86336745%40example.com",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "pathname": "/api/members/nickname/s86336745",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "pathname": "/api/members/email/week7-r86336745%40example.com",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "pathname": "/api/members/nickname/r86336745",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "pathname": "/api/members",
+      "status": 409,
+      "bodyKeys": [
+        "email",
+        "nickname",
+        "password"
+      ],
+      "email": "week7-r86336745@example.com",
+      "nickname": "r86336745"
+    },
+    {
+      "method": "GET",
+      "pathname": "/api/members/email/week7-t86336745%40example.com",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "pathname": "/api/members/nickname/t86336745",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "pathname": "/api/members",
+      "status": 201,
+      "bodyKeys": [
+        "email",
+        "nickname",
+        "password"
+      ],
+      "email": "week7-t86336745@example.com",
+      "nickname": "t86336745"
+    },
+    {
+      "method": "GET",
+      "pathname": "/api/members/email/week7-o86336745%40example.com",
+      "status": null,
+      "failure": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "method": "GET",
+      "pathname": "/api/members/email/week7-o86336745%40example.com",
+      "status": 200
+    }
+  ],
+  "expectedNetworkFailures": [
+    {
+      "pathname": "/api/members/email/week7-o86336745%40example.com",
+      "error": "net::ERR_INTERNET_DISCONNECTED"
+    }
+  ],
+  "createdMembers": [
+    {
+      "email": "week7-s86336745@example.com",
+      "nickname": "s86336745",
+      "memberId": 25,
+      "source": "real browser signup"
+    },
+    {
+      "email": "week7-r86336745@example.com",
+      "nickname": "r86336745",
+      "memberId": 26,
+      "source": "real API conflict setup"
+    },
+    {
+      "email": "week7-t86336745@example.com",
+      "nickname": "t86336745",
+      "memberId": 27,
+      "source": "browser retry after conflict"
+    }
+  ],
+  "notes": [
+    "Passwords and auth tokens are not saved in this report.",
+    "Delay tests pause then continue the real browser request.",
+    "Login and profile are UI-only mission scope; no authentication is claimed.",
+    "No submission screenshots were captured."
+  ]
+}

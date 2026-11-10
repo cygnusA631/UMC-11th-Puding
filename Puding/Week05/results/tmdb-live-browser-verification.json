@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-10-28 Asia/Seoul",
+  "dataSource": "live TMDB API in browser, not mock fixtures",
+  "checks": [
+    "Pure fetch response displays 20 movies and JSON",
+    "Popular list shows 20 real movies",
+    "Page 2 navigation and reload retain results",
+    "인셉션 search returns 3 movies and survives reload",
+    "Movie 969681 detail and reload show title, loaded poster and 2시간 25분 runtime",
+    "Nonsense search displays 검색 결과가 없어요.",
+    "Nonexistent movie 9999999999 displays 영화를 찾을 수 없어요. and retry button",
+    "Normal successful screens have no captured console errors"
+  ],
+  "screenshots": "User will capture and attach; no submission screenshots generated",
+  "credentials": "Never included in this record"
+}

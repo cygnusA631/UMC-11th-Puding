@@ -1,0 +1,19 @@
+$kind: http-request
+method: DELETE
+url: '{{baseUrl}}/ratings/9223372036854775807'
+order: 10000
+auth:
+  type: bearer
+  credentials:
+  - key: token
+    value: '{{tokenA}}'
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test('HTTP 404', () => pm.response.to.have.status(404));
+    const b = pm.response.json();
+    pm.test('code RATING404_1', () => pm.expect(b.code).to.eql('RATING404_1'));
+    pm.test('common response fields', () => pm.expect(Object.keys(b).sort()).to.eql(['code','isSuccess','message','result']));
+    pm.test('isSuccess', () => pm.expect(b.isSuccess).to.eql(false));
+    pm.test('failure result null', () => pm.expect(b.result).to.eql(null));

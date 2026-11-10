@@ -1,0 +1,199 @@
+{
+  "verifiedAt": "2026-11-10T15:57:10+09:00",
+  "target": "http://localhost:8087",
+  "mode": "expiry",
+  "backend": "real local Spring Boot API with MySQL umc_movie_week07 (not a mock)",
+  "tool": "Postman CLI 1.84.0",
+  "exitCode": 0,
+  "command": [
+    "postman",
+    "collection",
+    "run",
+    "Puding/Week07/results/week07-backend-expiry.postman_collection.json",
+    "--no-report-events",
+    "--timeout-request",
+    "15000",
+    "--timeout-script",
+    "70000",
+    "--timeout",
+    "180000"
+  ],
+  "reportSource": "sanitized CLI assertion output; no raw request/response bodies or auth headers retained",
+  "summary": {
+    "iterations": {
+      "executed": 1,
+      "failed": 0
+    },
+    "requests": {
+      "executed": 5,
+      "failed": 0
+    },
+    "test-scripts": {
+      "executed": 5,
+      "failed": 0
+    },
+    "prerequest-scripts": {
+      "executed": 2,
+      "failed": 0
+    },
+    "assertions": {
+      "executed": 25,
+      "failed": 0
+    }
+  },
+  "duration": "1 m 2.5s",
+  "checks": [
+    {
+      "name": "01 만료 검증 회원 가입",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "code COMMON201",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        }
+      ],
+      "method": "POST",
+      "path": "/members",
+      "status": 201,
+      "code": "COMMON201"
+    },
+    {
+      "name": "02 60초 토큰 로그인",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "code COMMON200",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        }
+      ],
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "code": "COMMON200"
+    },
+    {
+      "name": "03 만료 전 정상 조회",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "code COMMON200",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        }
+      ],
+      "method": "GET",
+      "path": "/members/me",
+      "status": 200,
+      "code": "COMMON200"
+    },
+    {
+      "name": "04 62초 후 만료 401",
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "code AUTH401_4",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "Bearer challenge",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        },
+        {
+          "name": "waited at least 60 seconds",
+          "passed": true
+        }
+      ],
+      "method": "GET",
+      "path": "/members/me",
+      "status": 401,
+      "code": "AUTH401_4"
+    },
+    {
+      "name": "05 미전송 토큰과 구분 401",
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "code AUTH401_2",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "Bearer challenge",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        }
+      ],
+      "method": "GET",
+      "path": "/members/me",
+      "status": 401,
+      "code": "AUTH401_2"
+    }
+  ],
+  "credentialHandling": "Random synthetic passwords and JWT access tokens exist only in runner memory. Exported collections contain empty credential defaults.",
+  "unverified": [
+    "Manual screenshots and jwt.io browser payload inspection are left to the user."
+  ],
+  "configuredExpirationSeconds": 60,
+  "waitedMilliseconds": 62000,
+  "configuredClockSkewSeconds": 0
+}

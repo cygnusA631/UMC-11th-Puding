@@ -1,0 +1,15 @@
+$kind: collection
+description: 01부터 순서대로 실행. 매 실행 합성 회원 두 명을 새로 생성합니다. token/password 변수는 실행 중에만 설정하며 내보낸 파일은 비어 있습니다. 01~11은 본문 9단계, 12 이후는 추가 인증/인가 회귀 검증입니다. 캡처는 삭제 요청 전에 진행합니다.
+variables:
+  baseUrl: http://localhost:8087
+  runTag: ""
+  emailA: ""
+  emailB: ""
+  nicknameA: ""
+  nicknameB: ""
+  password: ""
+  tokenA: ""
+  tokenB: ""
+  memberIdA: ""
+  memberIdB: ""
+  ratingId: ""

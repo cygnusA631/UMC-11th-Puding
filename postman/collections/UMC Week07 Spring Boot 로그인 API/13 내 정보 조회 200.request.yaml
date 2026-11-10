@@ -1,0 +1,20 @@
+$kind: http-request
+method: GET
+url: '{{baseUrl}}/members/me'
+order: 13000
+auth:
+  type: bearer
+  credentials:
+  - key: token
+    value: '{{tokenA}}'
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test('HTTP 200', () => pm.response.to.have.status(200));
+    const b = pm.response.json();
+    pm.test('code COMMON200', () => pm.expect(b.code).to.eql('COMMON200'));
+    pm.test('common response fields', () => pm.expect(Object.keys(b).sort()).to.eql(['code','isSuccess','message','result']));
+    pm.test('isSuccess', () => pm.expect(b.isSuccess).to.eql(true));
+    pm.test('only own profile fields', () => pm.expect(Object.keys(b.result).sort()).to.eql(['createdAt','email','nickname']));
+    pm.test('own email', () => pm.expect(b.result.email).to.eql(pm.collectionVariables.get('emailA')));

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { Movie } from "../../types/movie";
 import { BookmarkButton } from "./bookmark-button";
+import { MovieImage } from "./movie-image";
 
 interface MovieCardProps {
   movie: Movie;
@@ -18,7 +19,7 @@ export function MovieCard({ movie }: MovieCardProps) {
           className="block overflow-hidden rounded-[9px] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#153cc5]"
           aria-label={`${movie.title} 상세 보기`}
         >
-          <img
+          <MovieImage
             className="aspect-[4/5] w-full bg-[#e6e8ed] object-cover transition-transform duration-200 hover:scale-[1.03] min-[480px]:aspect-[240/274]"
             src={movie.posterPath}
             alt={`${movie.title} 포스터`}
@@ -38,9 +39,9 @@ export function MovieCard({ movie }: MovieCardProps) {
             {movie.title}
           </Link>
         </h2>
-        <time className="mt-1 block text-[13px] leading-[1.4] text-[#72767e] min-[480px]:text-xs" dateTime={movie.releaseDate.replaceAll(".", "-")}>
+        <p className="mt-1 block text-[13px] leading-[1.4] text-[#72767e] min-[480px]:text-xs">
           {movie.releaseDate}
-        </time>
+        </p>
       </div>
     </li>
   );

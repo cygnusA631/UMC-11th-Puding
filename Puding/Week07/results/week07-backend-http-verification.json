@@ -1,0 +1,919 @@
+{
+  "verifiedAt": "2026-11-10T15:55:46+09:00",
+  "target": "http://localhost:8087",
+  "mode": "main",
+  "backend": "real local Spring Boot API with MySQL umc_movie_week07 (not a mock)",
+  "tool": "Postman CLI 1.84.0",
+  "exitCode": 0,
+  "command": [
+    "postman",
+    "collection",
+    "run",
+    "postman/collections/UMC Week07 Spring Boot 로그인 API",
+    "-e",
+    "postman/environments/UMC Week07 Local.environment.yaml",
+    "--no-report-events",
+    "--timeout-request",
+    "15000",
+    "--timeout",
+    "180000"
+  ],
+  "reportSource": "sanitized CLI assertion output; no raw request/response bodies or auth headers retained",
+  "summary": {
+    "iterations": {
+      "executed": 1,
+      "failed": 0
+    },
+    "requests": {
+      "executed": 27,
+      "failed": 0
+    },
+    "test-scripts": {
+      "executed": 27,
+      "failed": 0
+    },
+    "prerequest-scripts": {
+      "executed": 3,
+      "failed": 0
+    },
+    "assertions": {
+      "executed": 154,
+      "failed": 0
+    }
+  },
+  "duration": "1373 ms",
+  "checks": [
+    {
+      "name": "01 회원 A 가입 201",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "code COMMON201",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "password excluded",
+          "passed": true
+        }
+      ],
+      "method": "POST",
+      "path": "/members",
+      "status": 201,
+      "code": "COMMON201"
+    },
+    {
+      "name": "02 회원 B 가입 201",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "code COMMON201",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "password excluded",
+          "passed": true
+        }
+      ],
+      "method": "POST",
+      "path": "/members",
+      "status": 201,
+      "code": "COMMON201"
+    },
+    {
+      "name": "03 로그인 A 200",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "code COMMON200",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "JWT three segments",
+          "passed": true
+        },
+        {
+          "name": "login nickname",
+          "passed": true
+        },
+        {
+          "name": "password excluded",
+          "passed": true
+        },
+        {
+          "name": "JWT subject from authenticated member",
+          "passed": true
+        },
+        {
+          "name": "JWT expiry after issued time",
+          "passed": true
+        }
+      ],
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "code": "COMMON200"
+    },
+    {
+      "name": "04 로그인 B 200",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "code COMMON200",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "JWT three segments",
+          "passed": true
+        },
+        {
+          "name": "login nickname",
+          "passed": true
+        },
+        {
+          "name": "password excluded",
+          "passed": true
+        },
+        {
+          "name": "JWT subject from authenticated member",
+          "passed": true
+        },
+        {
+          "name": "JWT expiry after issued time",
+          "passed": true
+        }
+      ],
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "code": "COMMON200"
+    },
+    {
+      "name": "05 본인 평점 등록 201",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "code COMMON201",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "ratingId returned",
+          "passed": true
+        },
+        {
+          "name": "memberId absent from request",
+          "passed": true
+        }
+      ],
+      "method": "POST",
+      "path": "/ratings",
+      "status": 201,
+      "code": "COMMON201"
+    },
+    {
+      "name": "06 같은 영화 평점 중복 409",
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "code RATING409_1",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        }
+      ],
+      "method": "POST",
+      "path": "/ratings",
+      "status": 409,
+      "code": "RATING409_1"
+    },
+    {
+      "name": "07 본인 평점 수정 200",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "code COMMON200",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        }
+      ],
+      "method": "PATCH",
+      "path": "/ratings/4",
+      "status": 200,
+      "code": "COMMON200"
+    },
+    {
+      "name": "08 다른 회원 토큰으로 평점 수정 403",
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "code RATING403_1",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        }
+      ],
+      "method": "PATCH",
+      "path": "/ratings/4",
+      "status": 403,
+      "code": "RATING403_1"
+    },
+    {
+      "name": "09 토큰 없이 내 정보 조회 401",
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "code AUTH401_2",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        },
+        {
+          "name": "Bearer challenge",
+          "passed": true
+        }
+      ],
+      "method": "GET",
+      "path": "/members/me",
+      "status": 401,
+      "code": "AUTH401_2"
+    },
+    {
+      "name": "10 존재하지 않는 평점 삭제 404",
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "code RATING404_1",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        }
+      ],
+      "method": "DELETE",
+      "path": "/ratings/9223372036854775807",
+      "status": 404,
+      "code": "RATING404_1"
+    },
+    {
+      "name": "11 본인 평점 삭제 200",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "code COMMON200",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "delete result null",
+          "passed": true
+        }
+      ],
+      "method": "DELETE",
+      "path": "/ratings/4",
+      "status": 200,
+      "code": "COMMON200"
+    },
+    {
+      "name": "12 삭제된 평점 재삭제 404",
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "code RATING404_1",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        }
+      ],
+      "method": "DELETE",
+      "path": "/ratings/4",
+      "status": 404,
+      "code": "RATING404_1"
+    },
+    {
+      "name": "13 내 정보 조회 200",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "code COMMON200",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "only own profile fields",
+          "passed": true
+        },
+        {
+          "name": "own email",
+          "passed": true
+        }
+      ],
+      "method": "GET",
+      "path": "/members/me",
+      "status": 200,
+      "code": "COMMON200"
+    },
+    {
+      "name": "14 내 닉네임 수정 200",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "code COMMON200",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "updated nickname",
+          "passed": true
+        }
+      ],
+      "method": "PATCH",
+      "path": "/members/me",
+      "status": 200,
+      "code": "COMMON200"
+    },
+    {
+      "name": "15 변경한 내 정보 재조회 200",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "code COMMON200",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "nickname persisted",
+          "passed": true
+        }
+      ],
+      "method": "GET",
+      "path": "/members/me",
+      "status": 200,
+      "code": "COMMON200"
+    },
+    {
+      "name": "16 다른 회원 닉네임 중복 409",
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "code MEMBER409_1",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        }
+      ],
+      "method": "PATCH",
+      "path": "/members/me",
+      "status": 409,
+      "code": "MEMBER409_1"
+    },
+    {
+      "name": "17 짧은 닉네임 수정 400",
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "code COMMON400",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        }
+      ],
+      "method": "PATCH",
+      "path": "/members/me",
+      "status": 400,
+      "code": "COMMON400"
+    },
+    {
+      "name": "18 잘못된 비밀번호 로그인 401",
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "code AUTH401_1",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        },
+        {
+          "name": "Bearer challenge",
+          "passed": true
+        }
+      ],
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 401,
+      "code": "AUTH401_1"
+    },
+    {
+      "name": "19 없는 이메일 로그인 동일한 401",
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "code AUTH401_1",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        },
+        {
+          "name": "Bearer challenge",
+          "passed": true
+        },
+        {
+          "name": "same failure body as wrong password",
+          "passed": true
+        }
+      ],
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 401,
+      "code": "AUTH401_1"
+    },
+    {
+      "name": "20 로그인 잘못된 이메일 400",
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "code COMMON400",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        }
+      ],
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 400,
+      "code": "COMMON400"
+    },
+    {
+      "name": "21 로그인 비밀번호 누락 400",
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "code COMMON400",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        }
+      ],
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 400,
+      "code": "COMMON400"
+    },
+    {
+      "name": "22 JWT payload 변조 401",
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "code AUTH401_3",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        },
+        {
+          "name": "Bearer challenge",
+          "passed": true
+        }
+      ],
+      "method": "GET",
+      "path": "/members/me",
+      "status": 401,
+      "code": "AUTH401_3"
+    },
+    {
+      "name": "23 JWT 서명 변조 401",
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "code AUTH401_3",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        },
+        {
+          "name": "Bearer challenge",
+          "passed": true
+        }
+      ],
+      "method": "GET",
+      "path": "/members/me",
+      "status": 401,
+      "code": "AUTH401_3"
+    },
+    {
+      "name": "24 잘못된 Bearer 형식 401",
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "code AUTH401_2",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        },
+        {
+          "name": "Bearer challenge",
+          "passed": true
+        }
+      ],
+      "method": "GET",
+      "path": "/members/me",
+      "status": 401,
+      "code": "AUTH401_2"
+    },
+    {
+      "name": "25 토큰 없이 닉네임 수정 401",
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "code AUTH401_2",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        },
+        {
+          "name": "Bearer challenge",
+          "passed": true
+        }
+      ],
+      "method": "PATCH",
+      "path": "/members/me",
+      "status": 401,
+      "code": "AUTH401_2"
+    },
+    {
+      "name": "26 토큰 없이 평점 등록 401",
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "code AUTH401_2",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "failure result null",
+          "passed": true
+        },
+        {
+          "name": "Bearer challenge",
+          "passed": true
+        }
+      ],
+      "method": "POST",
+      "path": "/ratings",
+      "status": 401,
+      "code": "AUTH401_2"
+    },
+    {
+      "name": "27 다른 회원 내 정보 독립 조회 200",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "code COMMON200",
+          "passed": true
+        },
+        {
+          "name": "common response fields",
+          "passed": true
+        },
+        {
+          "name": "isSuccess",
+          "passed": true
+        },
+        {
+          "name": "other own email",
+          "passed": true
+        },
+        {
+          "name": "other nickname unchanged",
+          "passed": true
+        }
+      ],
+      "method": "GET",
+      "path": "/members/me",
+      "status": 200,
+      "code": "COMMON200"
+    }
+  ],
+  "credentialHandling": "Random synthetic passwords and JWT access tokens exist only in runner memory. Exported collections contain empty credential defaults.",
+  "unverified": [
+    "Manual screenshots and jwt.io browser payload inspection are left to the user."
+  ],
+  "jwtPayloadVerifiedLocally": {
+    "subject": "sub equals the memberId returned by signup for each authenticated A/B account",
+    "timeClaims": "exp is greater than iat",
+    "claimNames": [
+      "sub",
+      "iat",
+      "exp"
+    ]
+  }
+}

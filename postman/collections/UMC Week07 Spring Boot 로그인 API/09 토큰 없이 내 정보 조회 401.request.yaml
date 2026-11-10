@@ -1,0 +1,17 @@
+$kind: http-request
+method: GET
+url: '{{baseUrl}}/members/me'
+order: 9000
+auth:
+  type: noauth
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test('HTTP 401', () => pm.response.to.have.status(401));
+    const b = pm.response.json();
+    pm.test('code AUTH401_2', () => pm.expect(b.code).to.eql('AUTH401_2'));
+    pm.test('common response fields', () => pm.expect(Object.keys(b).sort()).to.eql(['code','isSuccess','message','result']));
+    pm.test('isSuccess', () => pm.expect(b.isSuccess).to.eql(false));
+    pm.test('failure result null', () => pm.expect(b.result).to.eql(null));
+    pm.test('Bearer challenge', () => pm.expect(pm.response.headers.get('WWW-Authenticate')).to.include('Bearer'));

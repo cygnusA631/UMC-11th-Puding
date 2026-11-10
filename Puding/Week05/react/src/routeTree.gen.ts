@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPracticeRouteImport } from './routes/api-practice'
 import { Route as MembersRouteImport } from './routes/members'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as MoviesMovieIdRouteImport } from './routes/movies.$movieId'
@@ -17,6 +18,11 @@ import { Route as MoviesMovieIdRouteImport } from './routes/movies.$movieId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPracticeRoute = ApiPracticeRouteImport.update({
+  id: '/api-practice',
+  path: '/api-practice',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MembersRoute = MembersRouteImport.update({
@@ -37,12 +43,14 @@ const MoviesMovieIdRoute = MoviesMovieIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api-practice': typeof ApiPracticeRoute
   '/members': typeof MembersRoute
   '/search': typeof SearchRoute
   '/movies/$movieId': typeof MoviesMovieIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api-practice': typeof ApiPracticeRoute
   '/members': typeof MembersRoute
   '/search': typeof SearchRoute
   '/movies/$movieId': typeof MoviesMovieIdRoute
@@ -50,20 +58,28 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api-practice': typeof ApiPracticeRoute
   '/members': typeof MembersRoute
   '/search': typeof SearchRoute
   '/movies/$movieId': typeof MoviesMovieIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/members' | '/search' | '/movies/$movieId'
+  fullPaths: '/' | '/api-practice' | '/members' | '/search' | '/movies/$movieId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/members' | '/search' | '/movies/$movieId'
-  id: '__root__' | '/' | '/members' | '/search' | '/movies/$movieId'
+  to: '/' | '/api-practice' | '/members' | '/search' | '/movies/$movieId'
+  id:
+    | '__root__'
+    | '/'
+    | '/api-practice'
+    | '/members'
+    | '/search'
+    | '/movies/$movieId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPracticeRoute: typeof ApiPracticeRoute
   MembersRoute: typeof MembersRoute
   SearchRoute: typeof SearchRoute
   MoviesMovieIdRoute: typeof MoviesMovieIdRoute
@@ -76,6 +92,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api-practice': {
+      id: '/api-practice'
+      path: '/api-practice'
+      fullPath: '/api-practice'
+      preLoaderRoute: typeof ApiPracticeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/members': {
@@ -104,6 +127,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPracticeRoute: ApiPracticeRoute,
   MembersRoute: MembersRoute,
   SearchRoute: SearchRoute,
   MoviesMovieIdRoute: MoviesMovieIdRoute,

@@ -1,12 +1,13 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { movies } from "../data/movies";
 import type { Movie } from "../types/movie";
 import { safeLocalStorage } from "../utils/storage";
 
-export const BOOKMARK_STORAGE_KEY = "umcine-bookmark-store";
+// Keep the old local-demo bookmarks intact under their original storage key.
+export const BOOKMARK_STORAGE_KEY = "umcine-tmdb-bookmark-store";
 
-const knownMovieIds = new Set(movies.map((movie) => movie.id));
+const isMovieId = (value: unknown): value is number =>
+  typeof value === "number" && Number.isSafeInteger(value) && value > 0;
 
 interface BookmarkState {
   bookmarkedIds: Movie["id"][];
@@ -25,9 +26,7 @@ function readBookmarkedIds(value: unknown): Movie["id"][] {
   const ids = value.bookmarkedIds;
   if (!Array.isArray(ids)) return [];
 
-  return [...new Set(ids.filter((id): id is number =>
-    typeof id === "number" && Number.isInteger(id) && knownMovieIds.has(id),
-  ))];
+  return [...new Set(ids.filter(isMovieId))];
 }
 
 export const useBookmarkStore = create<BookmarkState>()(
@@ -35,7 +34,7 @@ export const useBookmarkStore = create<BookmarkState>()(
     (set) => ({
       bookmarkedIds: [],
       toggleBookmark: (movieId) => {
-        if (!knownMovieIds.has(movieId)) return;
+        if (!isMovieId(movieId)) return;
 
         set((state) => ({
           bookmarkedIds: state.bookmarkedIds.includes(movieId)

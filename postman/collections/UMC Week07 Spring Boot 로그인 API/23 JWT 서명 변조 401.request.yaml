@@ -1,0 +1,26 @@
+$kind: http-request
+method: GET
+url: '{{baseUrl}}/members/me'
+order: 23000
+auth:
+  type: bearer
+  credentials:
+  - key: token
+    value: '{{tamperedSignature}}'
+scripts:
+- type: beforeRequest
+  language: text/javascript
+  code: |-
+    const p = pm.collectionVariables.get('tokenA').split('.');
+    p[2] = (p[2][0] === 'A' ? 'B' : 'A') + p[2].slice(1);
+    pm.variables.set('tamperedSignature', p.join('.'));
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test('HTTP 401', () => pm.response.to.have.status(401));
+    const b = pm.response.json();
+    pm.test('code AUTH401_3', () => pm.expect(b.code).to.eql('AUTH401_3'));
+    pm.test('common response fields', () => pm.expect(Object.keys(b).sort()).to.eql(['code','isSuccess','message','result']));
+    pm.test('isSuccess', () => pm.expect(b.isSuccess).to.eql(false));
+    pm.test('failure result null', () => pm.expect(b.result).to.eql(null));
+    pm.test('Bearer challenge', () => pm.expect(pm.response.headers.get('WWW-Authenticate')).to.include('Bearer'));

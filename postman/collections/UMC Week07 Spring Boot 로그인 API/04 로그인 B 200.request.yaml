@@ -1,0 +1,33 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/auth/login'
+order: 4000
+auth:
+  type: noauth
+headers:
+- key: Content-Type
+  value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{emailB}}",
+      "password": "{{password}}"
+    }
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: |-
+    pm.test('HTTP 200', () => pm.response.to.have.status(200));
+    const b = pm.response.json();
+    pm.test('code COMMON200', () => pm.expect(b.code).to.eql('COMMON200'));
+    pm.test('common response fields', () => pm.expect(Object.keys(b).sort()).to.eql(['code','isSuccess','message','result']));
+    pm.test('isSuccess', () => pm.expect(b.isSuccess).to.eql(true));
+    pm.test('JWT three segments', () => pm.expect(b.result.accessToken.split('.')).to.have.lengthOf(3));
+    pm.test('login nickname', () => pm.expect(b.result.nickname).to.eql(pm.collectionVariables.get('nicknameB')));
+    pm.test('password excluded', () => pm.expect(b.result).not.to.have.property('password'));
+    pm.collectionVariables.set('tokenB', b.result.accessToken);
+    const { Buffer } = require('buffer');
+    const claims = JSON.parse(Buffer.from(b.result.accessToken.split('.')[1], 'base64').toString('utf8'));
+    pm.test('JWT subject from authenticated member', () => pm.expect(claims.sub).to.eql(String(pm.collectionVariables.get('memberIdB'))));
+    pm.test('JWT expiry after issued time', () => pm.expect(claims.exp).to.be.above(claims.iat));

@@ -1,0 +1,24 @@
+{
+  "dataSource": "Initial pre-token local mock fixtures; latest live results are in tmdb-live-verification.json and tmdb-live-browser-verification.json",
+  "checks": [
+    "Popular movie list renders fixture A/B",
+    "Direct URL page=2 renders fixture C; reload retains page; page1 button updates URL",
+    "Detail 550 shows converted runtime 2시간 5분 and missing-image placeholders",
+    "Detail 155 shows null runtime guidance and missing backdrop/poster guidance",
+    "Detail 999 displays 영화 찾기 404 guidance and retry button",
+    "Invalid detail abc displays invalid ID guidance",
+    "Empty search query shows input guidance",
+    "Successful empty query __empty__ shows no-results guidance",
+    "Search form Korean and reserved characters produces encoded URL and fixture results",
+    "Pure fetch practice shows loading then response JSON with 2 fixture movies",
+    "TMDB ID155 bookmark remains selected after reload",
+    "Production config with empty token shows configuration guidance without app crash",
+    "Existing production /members nickname,email,ratings calls still display Spring Boot results"
+  ],
+  "liveTmdb": {
+    "successVerified": true,
+    "record": "tmdb-live-verification.json",
+    "initialUnauthenticatedStatus": 401
+  },
+  "screenshots": "User will capture and attach evidence; no submission screenshots generated"
+}

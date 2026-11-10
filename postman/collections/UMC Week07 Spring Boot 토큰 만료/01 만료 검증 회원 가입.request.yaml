@@ -1,0 +1,33 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/members'
+order: 1000
+auth:
+  type: noauth
+headers:
+- key: Content-Type
+  value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{email}}",
+      "password": "{{password}}",
+      "nickname": "{{nickname}}"
+    }
+scripts:
+- type: beforeRequest
+  language: text/javascript
+  code: |-
+    const tag=String(Date.now()).slice(-9);
+    pm.collectionVariables.set('email','expiry7_'+tag+'@example.com');
+    pm.collectionVariables.set('nickname','만료'+tag);
+    pm.collectionVariables.set('password','Aa1!'+pm.variables.replaceIn('{{$guid}}'));
+- type: afterResponse
+  language: text/javascript
+  code: |
+    pm.test('HTTP 201', () => pm.response.to.have.status(201));
+    const b=pm.response.json();
+    pm.test('code COMMON201', () => pm.expect(b.code).to.eql('COMMON201'));
+    pm.test('common response fields', () => pm.expect(Object.keys(b).sort()).to.eql(['code','isSuccess','message','result']));
+    pm.test('isSuccess', () => pm.expect(b.isSuccess).to.eql(true));
