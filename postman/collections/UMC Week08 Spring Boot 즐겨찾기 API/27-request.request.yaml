@@ -1,0 +1,24 @@
+{
+  "$kind": "http-request",
+  "name": "27 평점만 저장",
+  "order": 27000,
+  "method": "POST",
+  "url": "{{baseUrl}}/movie-records",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 201\", () => pm.response.to.have.status(201));\nconst data = pm.response.json();\npm.test(\"code COMMON201\", () => pm.expect(data.code).to.eql(\"COMMON201\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(true));\npm.test(\"favorite null\", () => { pm.expect(data.result.favorite).to.eql(null); });\npm.collectionVariables.set(\"rating155\",data.result.rating.ratingId);",
+      "language": "text/javascript"
+    }
+  ],
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    }
+  ],
+  "body": {
+    "type": "json",
+    "content": "{\n  \"movieId\": 155,\n  \"score\": 4,\n  \"addToFavorites\": false\n}"
+  }
+}

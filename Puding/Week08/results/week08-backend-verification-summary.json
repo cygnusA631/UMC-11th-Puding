@@ -1,0 +1,28 @@
+{
+  "javaCompilation": "passed",
+  "offlineTests": {
+    "passed": 18,
+    "failed": 0
+  },
+  "postmanLint": {
+    "requests": 40,
+    "errors": 0,
+    "warnings": 0
+  },
+  "preparedHttp": {
+    "requests": 40,
+    "assertions": 135,
+    "executed": false
+  },
+  "databaseIntegrationTests": {
+    "prepared": 4,
+    "executed": false
+  },
+  "screenshots": "left_to_user",
+  "notionPage": "https://app.notion.com/p/f9a5056fdfa983e1a40b011c074c3cf3",
+  "limitations": [
+    "Colima config write denied",
+    "Gradle internal socket creation denied",
+    "MySQL rollback, live HTTP and Swagger UI rendering not verified"
+  ]
+}

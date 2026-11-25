@@ -1,0 +1,74 @@
+{
+  "testedAt": "2026-11-16T11:43:23.224Z",
+  "mode": "in-process mock fetch + real TanStack Query observers",
+  "liveServerVerified": false,
+  "browserVerified": false,
+  "checks": [
+    {
+      "name": "회원가입 body와 중복 확인의 직접 응답",
+      "passed": true
+    },
+    {
+      "name": "로그인 result와 JWT sub 조회용 추출",
+      "passed": true
+    },
+    {
+      "name": "내 정보 Bearer 헤더 및 닉네임만 수정",
+      "passed": true
+    },
+    {
+      "name": "즐겨찾기 네 API와 movieId 삭제 경로",
+      "passed": true
+    },
+    {
+      "name": "평점 배열 조회 및 등록 수정 삭제 계약",
+      "passed": true
+    },
+    {
+      "name": "같은 세션의 401은 토큰 제거, 자동 재시도 없음",
+      "passed": true
+    },
+    {
+      "name": "로그인 401은 공개 클라이언트에서 처리",
+      "passed": true
+    },
+    {
+      "name": "이전 로그인 요청의 늦은 401이 새 로그인 해제하지 않음",
+      "passed": true
+    },
+    {
+      "name": "이전 세션의 늦은 성공 응답도 캐시로 전달하지 않음",
+      "passed": true
+    },
+    {
+      "name": "토큰 없음: 인증 요청 차단 및 disabled query 실제 로딩 아님",
+      "passed": true
+    },
+    {
+      "name": "setQueryData: 활성 내 정보 캐시 갱신, 추가 GET 0회",
+      "passed": true
+    },
+    {
+      "name": "invalidateQueries: 활성 즐겨찾기 재조회 GET 1회",
+      "passed": true
+    },
+    {
+      "name": "비활성 캐시 무효화는 즉시 요청 없이 다음 구독 때 조회",
+      "passed": true
+    },
+    {
+      "name": "세션별 query key 분리 및 private 캐시만 제거",
+      "passed": true
+    },
+    {
+      "name": "mutation 실패 상태에서 재시도 성공 상태로 복구",
+      "passed": true
+    },
+    {
+      "name": "HTTP 200이어도 isSuccess false는 실패로 처리",
+      "passed": true
+    }
+  ],
+  "requestCount": 25,
+  "credentialsRecorded": false
+}

@@ -1,0 +1,14 @@
+{
+  "$kind": "http-request",
+  "name": "34 A 680 즐겨찾기 정리",
+  "order": 34000,
+  "method": "DELETE",
+  "url": "{{baseUrl}}/favorites/680",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 200\", () => pm.response.to.have.status(200));\nconst data = pm.response.json();\npm.test(\"code COMMON200\", () => pm.expect(data.code).to.eql(\"COMMON200\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(true));",
+      "language": "text/javascript"
+    }
+  ]
+}

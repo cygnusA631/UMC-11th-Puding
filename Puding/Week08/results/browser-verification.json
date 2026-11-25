@@ -1,0 +1,98 @@
+{
+  "verifiedAt": "2026-11-16T12:58:30.338730+00:00",
+  "mode": "Browser UI interactions against live reference API; no mocked fetch",
+  "appUrl": "http://127.0.0.1:5178",
+  "apiBaseUrl": "https://workbook.devnoco.com/v8/",
+  "serverStartedBy": "user terminal",
+  "checks": [
+    {
+      "name": "비로그인 접근 제한",
+      "passed": true,
+      "evidence": "/my와 /my/edit에서 /login으로 이동"
+    },
+    {
+      "name": "회원가입",
+      "passed": true,
+      "evidence": "이메일·닉네임 중복 확인, 제출 중 비활성화, 완료 안내"
+    },
+    {
+      "name": "로그인 실패 후 복구",
+      "passed": true,
+      "evidence": "잘못된 비밀번호 오류·입력 유지 후 올바른 비밀번호로 재시도 성공"
+    },
+    {
+      "name": "로그인과 헤더",
+      "passed": true,
+      "evidence": "홈 이동 및 서버 회원 닉네임 표시"
+    },
+    {
+      "name": "로그인 영속성과 가드",
+      "passed": true,
+      "evidence": "새로고침 후 로그인 유지, 로그인 상태 /login 접근 시 홈 이동"
+    },
+    {
+      "name": "닉네임 수정",
+      "passed": true,
+      "evidence": "저장 성공 후 헤더·마이페이지에 새 닉네임 반영"
+    },
+    {
+      "name": "즐겨찾기 추가",
+      "passed": true,
+      "evidence": "영화 ID 550 추가 후 상세 버튼·마이페이지 목록 갱신"
+    },
+    {
+      "name": "즐겨찾기 해제",
+      "passed": true,
+      "evidence": "해제 후 빈 목록과 상세 추가 버튼 표시"
+    },
+    {
+      "name": "평점 등록·수정",
+      "passed": true,
+      "evidence": "4점 등록 후 5점 수정, 기존 후기 유지"
+    },
+    {
+      "name": "평점 저장 유지",
+      "passed": true,
+      "evidence": "새로고침 후 수정된 평점·후기 유지"
+    },
+    {
+      "name": "평점 삭제",
+      "passed": true,
+      "evidence": "등록 폼으로 복귀, 새로고침 후에도 평점 없음"
+    },
+    {
+      "name": "로그아웃",
+      "passed": true,
+      "evidence": "개인 표시 제거, 보호 페이지에서 /login 이동"
+    },
+    {
+      "name": "계정 전환",
+      "passed": true,
+      "evidence": "A 로그아웃 후 B 로그인 시 B의 닉네임과 이메일 표시"
+    },
+    {
+      "name": "모바일 기본 확인",
+      "passed": true,
+      "evidence": "390px 로그인·마이페이지 문서 폭 390px, 마이페이지 시각 점검"
+    }
+  ],
+  "testData": {
+    "syntheticAccountsCreated": 2,
+    "testFavoritesRemoved": true,
+    "testRatingsDeleted": true,
+    "finalBrowserState": "logged out",
+    "credentialsRecorded": false
+  },
+  "remaining": [
+    "TMDB token configuration and live movie title/poster verification",
+    "Exact HTTP status and request-count inspection in Network",
+    "Offline recovery and invalid/expired authentication token in browser",
+    "User submission screenshots",
+    "Git commit/push and assignment submission"
+  ],
+  "limitations": [
+    "UI success and reload persistence do not prove exact HTTP response status or request count.",
+    "Movie information displayed missing-TMDB-token guidance; favorite/rating workflows used movieId 550.",
+    "The agent execution sandbox still blocks server listen; browser connected to user-started server."
+  ]
+}

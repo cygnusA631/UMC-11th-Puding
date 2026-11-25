@@ -1,0 +1,24 @@
+{
+  "$kind": "http-request",
+  "name": "29 필수 boolean 누락 400",
+  "order": 29000,
+  "method": "POST",
+  "url": "{{baseUrl}}/movie-records",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 400\", () => pm.response.to.have.status(400));\nconst data = pm.response.json();\npm.test(\"code COMMON400\", () => pm.expect(data.code).to.eql(\"COMMON400\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(false));",
+      "language": "text/javascript"
+    }
+  ],
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    }
+  ],
+  "body": {
+    "type": "json",
+    "content": "{\n  \"movieId\": 999,\n  \"score\": 5\n}"
+  }
+}

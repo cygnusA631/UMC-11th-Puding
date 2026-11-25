@@ -1,0 +1,17 @@
+{
+  "$kind": "http-request",
+  "name": "40 OpenAPI 문서와 인증 선언",
+  "order": 40000,
+  "method": "GET",
+  "url": "{{baseUrl}}/docs/openapi.json",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 200\", () => pm.response.to.have.status(200));\nconst data=pm.response.json();\npm.test(\"OpenAPI 3\", () => { pm.expect(data.openapi).to.eql(\"3.0.3\"); });\npm.test(\"API 인증\", () => { pm.expect(data.paths[\"/favorites\"].post.security).to.eql([{bearerAuth:[]}]); pm.expect(data.paths[\"/auth/login\"].post.security).to.eql([]); });",
+      "language": "text/javascript"
+    }
+  ],
+  "auth": {
+    "type": "noauth"
+  }
+}

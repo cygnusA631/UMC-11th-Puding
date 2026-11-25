@@ -1,0 +1,24 @@
+{
+  "$kind": "http-request",
+  "name": "25 기존 즐겨찾기 충돌 409",
+  "order": 25000,
+  "method": "POST",
+  "url": "{{baseUrl}}/movie-records",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 409\", () => pm.response.to.have.status(409));\nconst data = pm.response.json();\npm.test(\"code FAVORITE409_1\", () => pm.expect(data.code).to.eql(\"FAVORITE409_1\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(false));",
+      "language": "text/javascript"
+    }
+  ],
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    }
+  ],
+  "body": {
+    "type": "json",
+    "content": "{\n  \"movieId\": 238,\n  \"score\": 5,\n  \"addToFavorites\": true\n}"
+  }
+}

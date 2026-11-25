@@ -1,0 +1,14 @@
+{
+  "$kind": "http-request",
+  "name": "26 사전 검사 실패 후 평점 없음",
+  "order": 26000,
+  "method": "GET",
+  "url": "{{baseUrl}}/members/{{memberA}}/ratings",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 200\", () => pm.response.to.have.status(200));\nconst data=pm.response.json();\npm.test(\"238 평점 없음\", () => { pm.expect(data.some(x=>x.movieId===238)).to.eql(false); });",
+      "language": "text/javascript"
+    }
+  ]
+}

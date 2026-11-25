@@ -1,0 +1,24 @@
+{
+  "$kind": "http-request",
+  "name": "09 중복 등록 409",
+  "order": 9000,
+  "method": "POST",
+  "url": "{{baseUrl}}/favorites",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 409\", () => pm.response.to.have.status(409));\nconst data = pm.response.json();\npm.test(\"code FAVORITE409_1\", () => pm.expect(data.code).to.eql(\"FAVORITE409_1\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(false));",
+      "language": "text/javascript"
+    }
+  ],
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    }
+  ],
+  "body": {
+    "type": "json",
+    "content": "{\n  \"movieId\": 550\n}"
+  }
+}

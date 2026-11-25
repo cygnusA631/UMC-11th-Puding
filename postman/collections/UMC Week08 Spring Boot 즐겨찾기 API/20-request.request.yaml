@@ -1,0 +1,14 @@
+{
+  "$kind": "http-request",
+  "name": "20 없는 관계 재삭제 404",
+  "order": 20000,
+  "method": "DELETE",
+  "url": "{{baseUrl}}/favorites/550",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 404\", () => pm.response.to.have.status(404));\nconst data = pm.response.json();\npm.test(\"code FAVORITE404_1\", () => pm.expect(data.code).to.eql(\"FAVORITE404_1\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(false));",
+      "language": "text/javascript"
+    }
+  ]
+}

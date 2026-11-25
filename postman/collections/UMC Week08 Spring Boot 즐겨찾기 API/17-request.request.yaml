@@ -1,0 +1,14 @@
+{
+  "$kind": "http-request",
+  "name": "17 A 즐겨찾기 해제",
+  "order": 17000,
+  "method": "DELETE",
+  "url": "{{baseUrl}}/favorites/550",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 200\", () => pm.response.to.have.status(200));\nconst data = pm.response.json();\npm.test(\"code COMMON200\", () => pm.expect(data.code).to.eql(\"COMMON200\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(true));\npm.test(\"null 결과\", () => { pm.expect(data.result).to.eql(null); });",
+      "language": "text/javascript"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+[submodule "Puding/infra/zero-downtime-lab"]
+	path = Puding/infra/zero-downtime-lab
+	url = https://github.com/UMC-11th-Workbook-Infra/zero-downtime-lab

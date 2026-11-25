@@ -1,0 +1,14 @@
+{
+  "$kind": "http-request",
+  "name": "18 A 해제 후 false",
+  "order": 18000,
+  "method": "GET",
+  "url": "{{baseUrl}}/favorites/550",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 200\", () => pm.response.to.have.status(200));\nconst data = pm.response.json();\npm.test(\"code COMMON200\", () => pm.expect(data.code).to.eql(\"COMMON200\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(true));\npm.test(\"해제됨\", () => { pm.expect(data.result.isFavorite).to.eql(false); });",
+      "language": "text/javascript"
+    }
+  ]
+}

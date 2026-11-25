@@ -1,0 +1,17 @@
+{
+  "$kind": "http-request",
+  "name": "39 Swagger UI 페이지 제공",
+  "order": 39000,
+  "method": "GET",
+  "url": "{{baseUrl}}/docs/swagger-ui.html",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 200\", () => pm.response.to.have.status(200));\npm.test(\"Swagger 마운트\", () => { pm.expect(pm.response.text()).to.include(\"SwaggerUIBundle\"); });",
+      "language": "text/javascript"
+    }
+  ],
+  "auth": {
+    "type": "noauth"
+  }
+}

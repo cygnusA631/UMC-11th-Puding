@@ -1,0 +1,14 @@
+{
+  "$kind": "http-request",
+  "name": "22 경로 movieId 0 거절",
+  "order": 22000,
+  "method": "GET",
+  "url": "{{baseUrl}}/favorites/0",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 400\", () => pm.response.to.have.status(400));\nconst data = pm.response.json();\npm.test(\"code COMMON400\", () => pm.expect(data.code).to.eql(\"COMMON400\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(false));",
+      "language": "text/javascript"
+    }
+  ]
+}

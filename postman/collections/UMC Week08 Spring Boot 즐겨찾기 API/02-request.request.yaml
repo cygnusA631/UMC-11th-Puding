@@ -1,0 +1,27 @@
+{
+  "$kind": "http-request",
+  "name": "02 회원 B 가입",
+  "order": 2000,
+  "method": "POST",
+  "url": "{{baseUrl}}/members",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 201\", () => pm.response.to.have.status(201));\nconst data = pm.response.json();\npm.test(\"code COMMON201\", () => pm.expect(data.code).to.eql(\"COMMON201\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(true));\npm.test(\"회원 ID\", () => { pm.expect(data.result.memberId).to.be.a(\"number\"); });\npm.collectionVariables.set(\"memberB\",data.result.memberId);",
+      "language": "text/javascript"
+    }
+  ],
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    }
+  ],
+  "body": {
+    "type": "json",
+    "content": "{\n  \"email\": \"{{emailB}}\",\n  \"password\": \"{{password}}\",\n  \"nickname\": \"{{nickB}}\"\n}"
+  },
+  "auth": {
+    "type": "noauth"
+  }
+}

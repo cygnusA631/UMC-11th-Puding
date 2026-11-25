@@ -1,0 +1,23 @@
+{
+  "$kind": "http-request",
+  "name": "15 B가 A 관계 삭제 불가",
+  "order": 15000,
+  "method": "DELETE",
+  "url": "{{baseUrl}}/favorites/550",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 404\", () => pm.response.to.have.status(404));\nconst data = pm.response.json();\npm.test(\"code FAVORITE404_1\", () => pm.expect(data.code).to.eql(\"FAVORITE404_1\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(false));",
+      "language": "text/javascript"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "credentials": [
+      {
+        "key": "token",
+        "value": "{{tokenB}}"
+      }
+    ]
+  }
+}

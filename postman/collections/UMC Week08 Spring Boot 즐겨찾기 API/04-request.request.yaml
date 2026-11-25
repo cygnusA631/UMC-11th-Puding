@@ -1,0 +1,27 @@
+{
+  "$kind": "http-request",
+  "name": "04 로그인 B",
+  "order": 4000,
+  "method": "POST",
+  "url": "{{baseUrl}}/auth/login",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 200\", () => pm.response.to.have.status(200));\nconst data = pm.response.json();\npm.test(\"code COMMON200\", () => pm.expect(data.code).to.eql(\"COMMON200\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(true));\npm.test(\"토큰 발급\", () => { pm.expect(data.result.accessToken).to.be.a(\"string\"); });\npm.collectionVariables.set(\"tokenB\",data.result.accessToken);",
+      "language": "text/javascript"
+    }
+  ],
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    }
+  ],
+  "body": {
+    "type": "json",
+    "content": "{\n  \"email\": \"{{emailB}}\",\n  \"password\": \"{{password}}\"\n}"
+  },
+  "auth": {
+    "type": "noauth"
+  }
+}

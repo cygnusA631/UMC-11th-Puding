@@ -1,0 +1,27 @@
+{
+  "$kind": "http-request",
+  "name": "05 토큰 없는 즐겨찾기 401",
+  "order": 5000,
+  "method": "POST",
+  "url": "{{baseUrl}}/favorites",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 401\", () => pm.response.to.have.status(401));\nconst data = pm.response.json();\npm.test(\"code AUTH401_2\", () => pm.expect(data.code).to.eql(\"AUTH401_2\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(false));",
+      "language": "text/javascript"
+    }
+  ],
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    }
+  ],
+  "body": {
+    "type": "json",
+    "content": "{\n  \"movieId\": 550\n}"
+  },
+  "auth": {
+    "type": "noauth"
+  }
+}

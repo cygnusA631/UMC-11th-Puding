@@ -1,0 +1,14 @@
+{
+  "$kind": "http-request",
+  "name": "11 내 목록 최신순",
+  "order": 11000,
+  "method": "GET",
+  "url": "{{baseUrl}}/favorites",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 200\", () => pm.response.to.have.status(200));\nconst data = pm.response.json();\npm.test(\"code COMMON200\", () => pm.expect(data.code).to.eql(\"COMMON200\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(true));\npm.test(\"최신순\", () => { pm.expect(data.result.map(x=>x.movieId)).to.eql([238,550]); });",
+      "language": "text/javascript"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$kind": "http-request",
+  "name": "24 영화 기록 중복 평점 409",
+  "order": 24000,
+  "method": "POST",
+  "url": "{{baseUrl}}/movie-records",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 409\", () => pm.response.to.have.status(409));\nconst data = pm.response.json();\npm.test(\"code RATING409_1\", () => pm.expect(data.code).to.eql(\"RATING409_1\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(false));",
+      "language": "text/javascript"
+    }
+  ],
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    }
+  ],
+  "body": {
+    "type": "json",
+    "content": "{\n  \"movieId\": 680,\n  \"score\": 5,\n  \"addToFavorites\": true\n}"
+  }
+}

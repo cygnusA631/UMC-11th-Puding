@@ -1,0 +1,10 @@
+{
+  "target" : "In-process MockMvc + real controllers/services, mocked repositories; no DB or live HTTP",
+  "compiled" : "All main and test Java sources using cached dependencies and Java 21",
+  "testsFound" : 18,
+  "testsSucceeded" : 18,
+  "testsFailed" : 0,
+  "testsSkipped" : 0,
+  "failures" : [ ],
+  "notVerified" : [ "MySQL commit/rollback and UNIQUE concurrency", "Live HTTP and Swagger UI browser rendering", "Manual screenshots" ]
+}

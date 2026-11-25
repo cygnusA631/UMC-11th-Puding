@@ -1,0 +1,14 @@
+{
+  "$kind": "http-request",
+  "name": "28 155 즐겨찾기 없음",
+  "order": 28000,
+  "method": "GET",
+  "url": "{{baseUrl}}/favorites/155",
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "code": "pm.test(\"status 200\", () => pm.response.to.have.status(200));\nconst data = pm.response.json();\npm.test(\"code COMMON200\", () => pm.expect(data.code).to.eql(\"COMMON200\"));\npm.test(\"isSuccess\", () => pm.expect(data.isSuccess).to.eql(true));\npm.test(\"평점만 저장\", () => { pm.expect(data.result.isFavorite).to.eql(false); });",
+      "language": "text/javascript"
+    }
+  ]
+}
