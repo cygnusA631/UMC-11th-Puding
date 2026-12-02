@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><title>10주차 브라우저 CORS 검증</title>
+<body><h1>브라우저 CORS 검증</h1><p>Origin: http://localhost:5173</p>
+<p>API: http://13.55.140.196:8080</p><pre id="result">확인 중</pre>
+<script>
+(async () => {
+ try {
+  const r = await fetch('http://13.55.140.196:8080/members/me', {
+   headers: {'Content-Type':'application/json'}
+  });
+  const body = await r.json();
+  document.getElementById('result').textContent =
+   (r.status === 401 && body.code === 'AUTH401_2' ? 'PASS: 브라우저에서 API 응답 읽기 성공' : 'FAIL') +
+   '\nHTTP ' + r.status + '\n' + JSON.stringify(body, null, 2);
+ } catch (e) { document.getElementById('result').textContent = 'FAIL: '+e.message; }
+})();
+</script></body></html>

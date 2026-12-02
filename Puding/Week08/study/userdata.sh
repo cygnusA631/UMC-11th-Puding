@@ -53,3 +53,40 @@ SWAP
 
 chmod +x /opt/umc/swap.sh
 /opt/umc/swap.sh
+
+# Grafana Alloy: credentials are loaded at boot and never printed.
+p() {
+  aws ssm get-parameter --region "$REGION" --name "/umc/app/$1" \
+    --with-decryption --query Parameter.Value --output text
+}
+export GC_FLEET_URL="$(p gc-fleet-url)"
+export GC_FLEET_USER="$(p gc-fleet-user)"
+export GC_TOKEN="$(p gc-token)"
+export GCLOUD_RW_API_KEY="$GC_TOKEN"
+export GC_PROM_URL="$(p gc-prom-url)"
+export GC_PROM_USER="$(p gc-prom-user)"
+export MYSQL_DSN="$(p mysql-dsn)"
+
+mkdir -p /opt/alloy /var/lib/alloy
+cat > /opt/alloy/config.alloy <<'ALLOY'
+logging { level = "info" }
+remotecfg {
+  url = sys.env("GC_FLEET_URL")
+  basic_auth {
+    username = sys.env("GC_FLEET_USER")
+    password = sys.env("GC_TOKEN")
+  }
+  id = constants.hostname
+  poll_frequency = "5m"
+}
+ALLOY
+
+docker run -d --name alloy --restart unless-stopped \
+  --network host --pid host \
+  -v /:/rootfs:ro -v /var/run/docker.sock:/var/run/docker.sock:ro \
+  -v /opt/alloy/config.alloy:/etc/alloy/config.alloy:ro \
+  -v /var/lib/alloy:/var/lib/alloy \
+  -e GC_FLEET_URL -e GC_FLEET_USER -e GC_TOKEN \
+  -e GC_PROM_URL -e GC_PROM_USER -e MYSQL_DSN -e GCLOUD_RW_API_KEY \
+  -e APP_METRICS_ADDR=127.0.0.1:3000 -e APP_METRICS_PATH=/actuator/prometheus \
+  grafana/alloy:v1.20.1 run --storage.path=/var/lib/alloy /etc/alloy/config.alloy

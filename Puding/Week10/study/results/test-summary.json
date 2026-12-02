@@ -1,0 +1,33 @@
+{
+  "tests": 45,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "database": "H2 in-memory, MySQL mode",
+  "suites": [
+    {
+      "name": "com.umc.movie.JwtUtilTests",
+      "tests": "5"
+    },
+    {
+      "name": "com.umc.movie.MovieAuthApiIntegrationTests",
+      "tests": "12"
+    },
+    {
+      "name": "com.umc.movie.Week09ServiceTests",
+      "tests": "4"
+    },
+    {
+      "name": "com.umc.movie.Week08DatabaseIntegrationTests",
+      "tests": "4"
+    },
+    {
+      "name": "com.umc.movie.Week08ContractTests",
+      "tests": "13"
+    },
+    {
+      "name": "com.umc.movie.Week09HttpTests",
+      "tests": "7"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+.env
+.gradle/
+build/
+__pycache__/
+.env*
+!.env.example
+*.pem
+.deploy-state.json
+userdata.generated.sh

@@ -1,0 +1,976 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "UMC 8주차 — 즐겨찾기와 영화 기록",
+    "version": "1.0.0",
+    "description": "Spring Boot 실습. Authorize에는 토큰 문자열만 입력합니다. 모든 즐겨찾기·영화 기록 API는 Bearer 인증이 필요합니다. 예시는 명세이며 실제 실행 결과가 아닙니다."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/favorites": {
+      "post": {
+        "summary": "즐겨찾기 등록",
+        "tags": [
+          "즐겨찾기"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "성공": {
+                    "value": {
+                      "isSuccess": true,
+                      "code": "COMMON201",
+                      "message": "성공했습니다.",
+                      "result": {
+                        "favoriteId": 1,
+                        "movieId": 550,
+                        "createdAt": "2026-11-16T22:00:00"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH401_2 / AUTH401_3 / AUTH401_4",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "AUTH401_2": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_2",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  },
+                  "AUTH401_3": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_3",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  },
+                  "AUTH401_4": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_4",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "COMMON400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "COMMON400": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "COMMON400",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "MEMBER404_1",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "MEMBER404_1": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "MEMBER404_1",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "FAVORITE409_1",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "FAVORITE409_1": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "FAVORITE409_1",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFavoriteRequest"
+              },
+              "example": {
+                "movieId": 550
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "내 즐겨찾기 최신순 조회",
+        "tags": [
+          "즐겨찾기"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "성공": {
+                    "value": {
+                      "isSuccess": true,
+                      "code": "COMMON200",
+                      "message": "성공했습니다.",
+                      "result": [
+                        {
+                          "favoriteId": 1,
+                          "movieId": 238,
+                          "createdAt": "2026-11-16T22:00:00"
+                        }
+                      ]
+                    }
+                  },
+                  "빈 목록": {
+                    "value": {
+                      "isSuccess": true,
+                      "code": "COMMON200",
+                      "message": "성공했습니다.",
+                      "result": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH401_2 / AUTH401_3 / AUTH401_4",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "AUTH401_2": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_2",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  },
+                  "AUTH401_3": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_3",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  },
+                  "AUTH401_4": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_4",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "토큰의 회원만 조회하며 favoriteId 내림차순입니다. 빈 목록도 정상 200입니다."
+      }
+    },
+    "/favorites/{movieId}": {
+      "get": {
+        "summary": "영화 즐겨찾기 여부",
+        "tags": [
+          "즐겨찾기"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "성공": {
+                    "value": {
+                      "isSuccess": true,
+                      "code": "COMMON200",
+                      "message": "성공했습니다.",
+                      "result": {
+                        "isFavorite": true
+                      }
+                    }
+                  },
+                  "미등록": {
+                    "value": {
+                      "isSuccess": true,
+                      "code": "COMMON200",
+                      "message": "성공했습니다.",
+                      "result": {
+                        "isFavorite": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH401_2 / AUTH401_3 / AUTH401_4",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "AUTH401_2": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_2",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  },
+                  "AUTH401_3": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_3",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  },
+                  "AUTH401_4": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_4",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "COMMON400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "COMMON400": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "COMMON400",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "movieId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            },
+            "example": 550
+          }
+        ]
+      },
+      "delete": {
+        "summary": "내 즐겨찾기 해제",
+        "tags": [
+          "즐겨찾기"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "성공": {
+                    "value": {
+                      "isSuccess": true,
+                      "code": "COMMON200",
+                      "message": "성공했습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH401_2 / AUTH401_3 / AUTH401_4",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "AUTH401_2": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_2",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  },
+                  "AUTH401_3": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_3",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  },
+                  "AUTH401_4": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_4",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "COMMON400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "COMMON400": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "COMMON400",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "FAVORITE404_1",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "FAVORITE404_1": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "FAVORITE404_1",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "movieId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            },
+            "example": 550
+          }
+        ]
+      }
+    },
+    "/movie-records": {
+      "post": {
+        "summary": "평점과 즐겨찾기 한 트랜잭션으로 저장",
+        "tags": [
+          "영화 기록"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "성공": {
+                    "value": {
+                      "isSuccess": true,
+                      "code": "COMMON201",
+                      "message": "성공했습니다.",
+                      "result": {
+                        "rating": {
+                          "ratingId": 1,
+                          "movieId": 238,
+                          "score": 5,
+                          "comment": "다시 보고 싶은 영화입니다.",
+                          "createdAt": "2026-11-16T22:00:00",
+                          "updatedAt": "2026-11-16T22:00:00"
+                        },
+                        "favorite": {
+                          "favoriteId": 1,
+                          "movieId": 238,
+                          "createdAt": "2026-11-16T22:00:00"
+                        }
+                      }
+                    }
+                  },
+                  "평점만 저장": {
+                    "value": {
+                      "isSuccess": true,
+                      "code": "COMMON201",
+                      "message": "성공했습니다.",
+                      "result": {
+                        "rating": {
+                          "ratingId": 1,
+                          "movieId": 238,
+                          "score": 5,
+                          "comment": "다시 보고 싶은 영화입니다.",
+                          "createdAt": "2026-11-16T22:00:00",
+                          "updatedAt": "2026-11-16T22:00:00"
+                        },
+                        "favorite": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH401_2 / AUTH401_3 / AUTH401_4",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "AUTH401_2": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_2",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  },
+                  "AUTH401_3": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_3",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  },
+                  "AUTH401_4": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_4",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "COMMON400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "COMMON400": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "COMMON400",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "MEMBER404_1",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "MEMBER404_1": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "MEMBER404_1",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "RATING409_1 / FAVORITE409_1",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "RATING409_1": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "RATING409_1",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  },
+                  "FAVORITE409_1": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "FAVORITE409_1",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMovieRecordRequest"
+              },
+              "example": {
+                "movieId": 238,
+                "score": 5,
+                "comment": "다시 보고 싶은 영화입니다.",
+                "addToFavorites": true
+              }
+            }
+          }
+        },
+        "description": "memberId는 토큰에서 읽습니다. addToFavorites=false이면 기존 즐겨찾기는 유지하며 평점만 생성합니다. SQL flush는 commit이 아니며 두 저장 중 하나가 실패하면 전체 rollback합니다."
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "로그인 (공개)",
+        "tags": [
+          "인증 준비"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              },
+              "example": {
+                "email": "practice@example.com",
+                "password": "발급한 실습 비밀번호"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "성공": {
+                    "value": {
+                      "isSuccess": true,
+                      "code": "COMMON200",
+                      "message": "성공했습니다.",
+                      "result": {
+                        "nickname": "실습회원",
+                        "accessToken": "<로그인 시 발급>"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "COMMON400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "COMMON400": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "COMMON400",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH401_1",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "AUTH401_1": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "AUTH401_1",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/members": {
+      "post": {
+        "summary": "회원가입 (공개)",
+        "tags": [
+          "인증 준비"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignUpRequest"
+              },
+              "example": {
+                "email": "practice@example.com",
+                "password": "Example8!a",
+                "nickname": "실습회원"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "성공": {
+                    "value": {
+                      "isSuccess": true,
+                      "code": "COMMON201",
+                      "message": "성공했습니다.",
+                      "result": {
+                        "memberId": 1,
+                        "email": "practice@example.com",
+                        "nickname": "실습회원"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "COMMON400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "COMMON400": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "COMMON400",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "MEMBER4091 / MEMBER4092",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "examples": {
+                  "MEMBER4091": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "MEMBER4091",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  },
+                  "MEMBER4092": {
+                    "value": {
+                      "isSuccess": false,
+                      "code": "MEMBER4092",
+                      "message": "요청을 처리할 수 없습니다.",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "ApiResponse": {
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "result": {
+            "nullable": true
+          }
+        },
+        "required": [
+          "isSuccess",
+          "code",
+          "message",
+          "result"
+        ]
+      },
+      "CreateFavoriteRequest": {
+        "type": "object",
+        "properties": {
+          "movieId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "movieId"
+        ]
+      },
+      "CreateMovieRecordRequest": {
+        "type": "object",
+        "properties": {
+          "movieId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "comment": {
+            "type": "string",
+            "nullable": true
+          },
+          "addToFavorites": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "movieId",
+          "score",
+          "addToFavorites"
+        ]
+      },
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "format": "password"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "SignUpRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 8,
+            "description": "대문자·소문자·숫자·특수문자 포함, UTF-8 72 bytes 이하"
+          },
+          "nickname": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 12
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "nickname"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>03 영화 기록 정상·실패 후 조회</title><style>body{font:18px system-ui;max-width:1100px;margin:35px auto;padding:0 24px;color:#18212f}h1{font-size:30px}pre{background:#f2f5f9;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px monospace}section{margin:28px 0;border-top:1px solid #ccd;padding-top:12px}.ok{color:#087b40}small{color:#596579}</style><h1>03 영화 기록 정상·실패 후 조회</h1><p>API: http://13.55.140.196:8080</p><small>실제 HTTP 검증 결과 · 2026-12-02T10:42:55.613914+00:00 · 비밀번호·JWT 원문 제외</small><section><h2>POST /movie-records <span class="ok">HTTP 201 · PASS</span></h2><pre>{
+  &quot;isSuccess&quot;: true,
+  &quot;code&quot;: &quot;COMMON201&quot;,
+  &quot;message&quot;: &quot;영화 기록을 저장했습니다.&quot;,
+  &quot;result&quot;: {
+    &quot;rating&quot;: {
+      &quot;ratingId&quot;: 216099,
+      &quot;movieId&quot;: 20100003,
+      &quot;score&quot;: 4,
+      &quot;comment&quot;: &quot;challenge-success&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-02T10:42:53.393415&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-02T10:42:53.393452&quot;
+    },
+    &quot;favorite&quot;: {
+      &quot;favoriteId&quot;: 216099,
+      &quot;movieId&quot;: 20100003,
+      &quot;createdAt&quot;: &quot;2026-12-02T10:42:53.398537&quot;
+    }
+  }
+}</pre></section><section><h2>POST /movie-records <span class="ok">HTTP 409 · PASS</span></h2><pre>{
+  &quot;isSuccess&quot;: false,
+  &quot;code&quot;: &quot;FAVORITE409_1&quot;,
+  &quot;message&quot;: &quot;이미 이 영화를 즐겨찾기하셨습니다.&quot;,
+  &quot;result&quot;: null
+}</pre></section><section><h2>GET /members/1507/ratings <span class="ok">HTTP 200 · PASS</span></h2><pre>[
+  {
+    &quot;ratingId&quot;: 216099,
+    &quot;movieId&quot;: 20100003,
+    &quot;score&quot;: 4,
+    &quot;comment&quot;: &quot;challenge-success&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-02T10:42:53&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-02T10:42:53&quot;
+  },
+  {
+    &quot;ratingId&quot;: 216098,
+    &quot;movieId&quot;: 20100001,
+    &quot;score&quot;: 5,
+    &quot;comment&quot;: &quot;week10-smoke&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-02T10:42:50&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-02T10:42:50&quot;
+  }
+]</pre></section><section><h2>GET /favorites/20100004 <span class="ok">HTTP 200 · PASS</span></h2><pre>{
+  &quot;isSuccess&quot;: true,
+  &quot;code&quot;: &quot;COMMON200&quot;,
+  &quot;message&quot;: &quot;즐겨찾기 여부를 조회했습니다.&quot;,
+  &quot;result&quot;: {
+    &quot;isFavorite&quot;: true
+  }
+}</pre></section><p>실패 요청은 저장 전 중복 검사에서 409로 거절됐다. 후속 조회에서 영화 20100004의 새 평점이 없고 기존 즐겨찾기가 유지됨을 확인했다. 이 요청만으로 두 번째 SQL 실패 후 rollback을 입증하지 않는다.</p>

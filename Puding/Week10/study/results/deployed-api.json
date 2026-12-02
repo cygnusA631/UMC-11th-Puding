@@ -1,0 +1,307 @@
+{
+  "baseUrl": "http://13.55.140.196:8080",
+  "at": "2026-12-02T10:42:55.613914+00:00",
+  "checks": [
+    {
+      "method": "POST",
+      "path": "/members",
+      "expected": 201,
+      "status": 201,
+      "passed": true,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON201",
+        "message": "회원가입에 성공했습니다.",
+        "result": {
+          "memberId": 1507,
+          "email": "w10-80eda644@test.local",
+          "nickname": "w80eda644"
+        }
+      },
+      "cors": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON200",
+        "message": "로그인에 성공했습니다.",
+        "result": {
+          "nickname": "w80eda644",
+          "accessToken": "<REDACTED>"
+        }
+      },
+      "cors": null
+    },
+    {
+      "method": "GET",
+      "path": "/members/me",
+      "expected": 401,
+      "status": 401,
+      "passed": true,
+      "response": {
+        "isSuccess": false,
+        "code": "AUTH401_2",
+        "message": "로그인이 필요한 요청입니다.",
+        "result": null
+      },
+      "cors": null
+    },
+    {
+      "method": "GET",
+      "path": "/members/me",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON200",
+        "message": "회원 정보를 조회했습니다.",
+        "result": {
+          "email": "w10-80eda644@test.local",
+          "nickname": "w80eda644",
+          "createdAt": "2026-12-02T10:42:47"
+        }
+      },
+      "cors": "http://localhost:5173"
+    },
+    {
+      "method": "GET",
+      "path": "/favorites",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON200",
+        "message": "즐겨찾기 목록을 조회했습니다.",
+        "result": []
+      },
+      "cors": null
+    },
+    {
+      "method": "POST",
+      "path": "/ratings",
+      "expected": 201,
+      "status": 201,
+      "passed": true,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON201",
+        "message": "평점 등록에 성공했습니다.",
+        "result": {
+          "ratingId": 216098,
+          "movieId": 20100001,
+          "score": 5,
+          "comment": "week10-smoke",
+          "createdAt": "2026-12-02T10:42:49.859558",
+          "updatedAt": "2026-12-02T10:42:49.859597"
+        }
+      },
+      "cors": null
+    },
+    {
+      "method": "GET",
+      "path": "/members/1507/ratings",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "response": [
+        {
+          "ratingId": 216098,
+          "movieId": 20100001,
+          "score": 5,
+          "comment": "week10-smoke",
+          "createdAt": "2026-12-02T10:42:50",
+          "updatedAt": "2026-12-02T10:42:50"
+        }
+      ],
+      "cors": null
+    },
+    {
+      "method": "POST",
+      "path": "/favorites",
+      "expected": 201,
+      "status": 201,
+      "passed": true,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON201",
+        "message": "즐겨찾기를 등록했습니다.",
+        "result": {
+          "favoriteId": 216098,
+          "movieId": 20100002,
+          "createdAt": "2026-12-02T10:42:51.36312"
+        }
+      },
+      "cors": null
+    },
+    {
+      "method": "GET",
+      "path": "/favorites/20100002",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON200",
+        "message": "즐겨찾기 여부를 조회했습니다.",
+        "result": {
+          "isFavorite": true
+        }
+      },
+      "cors": null
+    },
+    {
+      "method": "GET",
+      "path": "/favorites",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON200",
+        "message": "즐겨찾기 목록을 조회했습니다.",
+        "result": [
+          {
+            "favoriteId": 216098,
+            "movieId": 20100002,
+            "createdAt": "2026-12-02T10:42:51"
+          }
+        ]
+      },
+      "cors": null
+    },
+    {
+      "method": "POST",
+      "path": "/favorites",
+      "expected": 409,
+      "status": 409,
+      "passed": true,
+      "response": {
+        "isSuccess": false,
+        "code": "FAVORITE409_1",
+        "message": "이미 이 영화를 즐겨찾기하셨습니다.",
+        "result": null
+      },
+      "cors": null
+    },
+    {
+      "method": "POST",
+      "path": "/movie-records",
+      "expected": 201,
+      "status": 201,
+      "passed": true,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON201",
+        "message": "영화 기록을 저장했습니다.",
+        "result": {
+          "rating": {
+            "ratingId": 216099,
+            "movieId": 20100003,
+            "score": 4,
+            "comment": "challenge-success",
+            "createdAt": "2026-12-02T10:42:53.393415",
+            "updatedAt": "2026-12-02T10:42:53.393452"
+          },
+          "favorite": {
+            "favoriteId": 216099,
+            "movieId": 20100003,
+            "createdAt": "2026-12-02T10:42:53.398537"
+          }
+        }
+      },
+      "cors": null
+    },
+    {
+      "method": "POST",
+      "path": "/favorites",
+      "expected": 201,
+      "status": 201,
+      "passed": true,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON201",
+        "message": "즐겨찾기를 등록했습니다.",
+        "result": {
+          "favoriteId": 216100,
+          "movieId": 20100004,
+          "createdAt": "2026-12-02T10:42:54.025713"
+        }
+      },
+      "cors": null
+    },
+    {
+      "method": "POST",
+      "path": "/movie-records",
+      "expected": 409,
+      "status": 409,
+      "passed": true,
+      "response": {
+        "isSuccess": false,
+        "code": "FAVORITE409_1",
+        "message": "이미 이 영화를 즐겨찾기하셨습니다.",
+        "result": null
+      },
+      "cors": null
+    },
+    {
+      "method": "GET",
+      "path": "/members/1507/ratings",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "response": [
+        {
+          "ratingId": 216099,
+          "movieId": 20100003,
+          "score": 4,
+          "comment": "challenge-success",
+          "createdAt": "2026-12-02T10:42:53",
+          "updatedAt": "2026-12-02T10:42:53"
+        },
+        {
+          "ratingId": 216098,
+          "movieId": 20100001,
+          "score": 5,
+          "comment": "week10-smoke",
+          "createdAt": "2026-12-02T10:42:50",
+          "updatedAt": "2026-12-02T10:42:50"
+        }
+      ],
+      "cors": null
+    },
+    {
+      "method": "GET",
+      "path": "/favorites/20100004",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON200",
+        "message": "즐겨찾기 여부를 조회했습니다.",
+        "result": {
+          "isFavorite": true
+        }
+      },
+      "cors": null
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/favorites",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "response": "",
+      "cors": "http://localhost:5173"
+    }
+  ],
+  "assertions": "status + empty list + persisted rating + favorite status + CORS + failed record absent",
+  "limitation": "409 uses pre-insert duplicate check; this alone does not prove rollback after a later SQL failure."
+}

@@ -1,0 +1,48 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>02 평점·즐겨찾기·중복 확인</title><style>body{font:18px system-ui;max-width:1100px;margin:35px auto;padding:0 24px;color:#18212f}h1{font-size:30px}pre{background:#f2f5f9;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px monospace}section{margin:28px 0;border-top:1px solid #ccd;padding-top:12px}.ok{color:#087b40}small{color:#596579}</style><h1>02 평점·즐겨찾기·중복 확인</h1><p>API: http://13.55.140.196:8080</p><small>실제 HTTP 검증 결과 · 2026-12-02T10:42:55.613914+00:00 · 비밀번호·JWT 원문 제외</small><section><h2>GET /favorites <span class="ok">HTTP 200 · PASS</span></h2><pre>{
+  &quot;isSuccess&quot;: true,
+  &quot;code&quot;: &quot;COMMON200&quot;,
+  &quot;message&quot;: &quot;즐겨찾기 목록을 조회했습니다.&quot;,
+  &quot;result&quot;: []
+}</pre></section><section><h2>POST /ratings <span class="ok">HTTP 201 · PASS</span></h2><pre>{
+  &quot;isSuccess&quot;: true,
+  &quot;code&quot;: &quot;COMMON201&quot;,
+  &quot;message&quot;: &quot;평점 등록에 성공했습니다.&quot;,
+  &quot;result&quot;: {
+    &quot;ratingId&quot;: 216098,
+    &quot;movieId&quot;: 20100001,
+    &quot;score&quot;: 5,
+    &quot;comment&quot;: &quot;week10-smoke&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-02T10:42:49.859558&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-02T10:42:49.859597&quot;
+  }
+}</pre></section><section><h2>GET /members/1507/ratings <span class="ok">HTTP 200 · PASS</span></h2><pre>[
+  {
+    &quot;ratingId&quot;: 216098,
+    &quot;movieId&quot;: 20100001,
+    &quot;score&quot;: 5,
+    &quot;comment&quot;: &quot;week10-smoke&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-02T10:42:50&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-02T10:42:50&quot;
+  }
+]</pre></section><section><h2>POST /favorites <span class="ok">HTTP 201 · PASS</span></h2><pre>{
+  &quot;isSuccess&quot;: true,
+  &quot;code&quot;: &quot;COMMON201&quot;,
+  &quot;message&quot;: &quot;즐겨찾기를 등록했습니다.&quot;,
+  &quot;result&quot;: {
+    &quot;favoriteId&quot;: 216098,
+    &quot;movieId&quot;: 20100002,
+    &quot;createdAt&quot;: &quot;2026-12-02T10:42:51.36312&quot;
+  }
+}</pre></section><section><h2>GET /favorites/20100002 <span class="ok">HTTP 200 · PASS</span></h2><pre>{
+  &quot;isSuccess&quot;: true,
+  &quot;code&quot;: &quot;COMMON200&quot;,
+  &quot;message&quot;: &quot;즐겨찾기 여부를 조회했습니다.&quot;,
+  &quot;result&quot;: {
+    &quot;isFavorite&quot;: true
+  }
+}</pre></section><section><h2>POST /favorites <span class="ok">HTTP 409 · PASS</span></h2><pre>{
+  &quot;isSuccess&quot;: false,
+  &quot;code&quot;: &quot;FAVORITE409_1&quot;,
+  &quot;message&quot;: &quot;이미 이 영화를 즐겨찾기하셨습니다.&quot;,
+  &quot;result&quot;: null
+}</pre></section>

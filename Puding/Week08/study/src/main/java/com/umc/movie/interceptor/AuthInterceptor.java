@@ -32,6 +32,8 @@ public class AuthInterceptor implements HandlerInterceptor {
         String method = request.getMethod();
         String path = request.getRequestURI().substring(request.getContextPath().length());
         if ("OPTIONS".equals(method) || "/error".equals(path)) return true;
+        if ("GET".equals(method) && ("/actuator/health".equals(path)
+                || "/actuator/prometheus".equals(path))) return true;
         // Swagger UI와 명세 문서만 공개한다. 실제 API의 인증은 유지한다.
         if ("GET".equals(method) && (path.equals("/docs/swagger-ui.html")
                 || path.equals("/docs/openapi.json"))) return true;
