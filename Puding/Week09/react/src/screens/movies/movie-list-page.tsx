@@ -21,7 +21,7 @@ export function MovieListPage() {
 
   return (
     <main className="mx-auto w-full max-w-[1440px] flex-1 px-5 pt-7 pb-[72px] min-[768px]:px-10 min-[1200px]:px-20">
-      <h1 className="mb-6 text-[28px] leading-tight font-bold tracking-[-1.1px] sm:text-[32px]">영화 목록</h1>
+      <h1 className="mb-6 text-[28px] leading-tight font-bold tracking-[-1.1px] sm:text-[32px]">지금 인기 있는 영화</h1>
       {hasData && moviesQuery.isFetching && <p role="status" className="mb-4 text-sm text-[#72767e]">최신 영화 목록을 확인하고 있어요.</p>}
       {hasData && moviesQuery.isError && <div className="mb-4"><MovieStatus error message={getMovieErrorMessage(moviesQuery.error)} onRetry={() => { void moviesQuery.refetch(); }} /></div>}
       {moviesQuery.isPending ? <MovieStatus loading message="영화 목록을 불러오는 중이에요." />
