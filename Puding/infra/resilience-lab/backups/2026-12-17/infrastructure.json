@@ -1,0 +1,264 @@
+{
+  "capturedAt": "2026-12-16T15:47:19.077334+00:00",
+  "region": "ap-southeast-2",
+  "scope": "configuration only; no passwords, tokens, user-data, or disk image",
+  "rds": [
+    {
+      "Id": "umc-mysql",
+      "Engine": "mysql",
+      "EngineVersion": "8.4.11",
+      "Class": "db.t4g.micro",
+      "StorageGiB": 20,
+      "Database": "umc_movie_week08",
+      "SubnetGroup": "umc-db-subnets",
+      "VpcId": "vpc-057db21e0ab358e81",
+      "SecurityGroups": [
+        {
+          "VpcSecurityGroupId": "sg-0d1d43cdcfc467fcc",
+          "Status": "active"
+        }
+      ],
+      "Public": false,
+      "Encrypted": false,
+      "MultiAZ": false
+    }
+  ],
+  "ec2": [
+    {
+      "Id": "i-0a25ec8fd357f6403",
+      "AMI": "ami-013f66a12d3857f32",
+      "Type": "t3.micro",
+      "SubnetId": "subnet-00160e371b1a1e19c",
+      "VpcId": "vpc-057db21e0ab358e81",
+      "SecurityGroups": [
+        {
+          "GroupId": "sg-0649def1be84302cd",
+          "GroupName": "umc-app-sg"
+        }
+      ],
+      "Profile": {
+        "Arn": "arn:aws:iam::685459860278:instance-profile/umc-app-instance",
+        "Id": "AIPAZ7GEXNM3N4BR74M2V"
+      },
+      "Disks": [
+        {
+          "DeviceName": "/dev/xvda",
+          "Ebs": {
+            "AttachTime": "2026-12-02T10:41:02+00:00",
+            "DeleteOnTermination": true,
+            "Status": "attached",
+            "VolumeId": "vol-04902b7674167e04f",
+            "EbsCardIndex": 0
+          }
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "umc-week10-movie"
+        }
+      ]
+    }
+  ],
+  "securityGroups": [
+    {
+      "Name": "umc-db-sg",
+      "Id": "sg-0d1d43cdcfc467fcc",
+      "Vpc": "vpc-057db21e0ab358e81",
+      "Ingress": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 3306,
+          "ToPort": 3306,
+          "UserIdGroupPairs": [
+            {
+              "UserId": "685459860278",
+              "GroupId": "sg-0649def1be84302cd"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Egress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ]
+    },
+    {
+      "Name": "umc-app-sg",
+      "Id": "sg-0649def1be84302cd",
+      "Vpc": "vpc-057db21e0ab358e81",
+      "Ingress": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 8080,
+          "ToPort": 8080,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 3000,
+          "ToPort": 3000,
+          "UserIdGroupPairs": [
+            {
+              "UserId": "685459860278",
+              "GroupId": "sg-0ebe48db958dcab9b"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Egress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ]
+    },
+    {
+      "Name": "umc-alb-sg",
+      "Id": "sg-0ebe48db958dcab9b",
+      "Vpc": "vpc-057db21e0ab358e81",
+      "Ingress": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 80,
+          "ToPort": 80,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 3000,
+          "ToPort": 3000,
+          "UserIdGroupPairs": [
+            {
+              "UserId": "685459860278",
+              "GroupId": "sg-0ebe48db958dcab9b"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 443,
+          "ToPort": 443,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Egress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ]
+    }
+  ],
+  "ssmParameterNames": [
+    {
+      "Name": "/umc/app/db-host",
+      "Type": "String"
+    },
+    {
+      "Name": "/umc/app/db-name",
+      "Type": "String"
+    },
+    {
+      "Name": "/umc/app/db-user",
+      "Type": "String"
+    },
+    {
+      "Name": "/umc/app/gc-fleet-url",
+      "Type": "String"
+    },
+    {
+      "Name": "/umc/app/gc-fleet-user",
+      "Type": "String"
+    },
+    {
+      "Name": "/umc/app/gc-prom-url",
+      "Type": "String"
+    },
+    {
+      "Name": "/umc/app/gc-prom-user",
+      "Type": "String"
+    },
+    {
+      "Name": "/umc/app/image",
+      "Type": "String"
+    },
+    {
+      "Name": "/umc/app/jwt-secret",
+      "Type": "SecureString"
+    },
+    {
+      "Name": "/umc/app/resilience-optimized",
+      "Type": "String"
+    },
+    {
+      "Name": "/umc/app/db-password",
+      "Type": "SecureString"
+    },
+    {
+      "Name": "/umc/app/gc-token",
+      "Type": "SecureString"
+    },
+    {
+      "Name": "/umc/app/mysql-dsn",
+      "Type": "SecureString"
+    },
+    {
+      "Name": "/umc/app/resilience-pool-size",
+      "Type": "String"
+    }
+  ]
+}

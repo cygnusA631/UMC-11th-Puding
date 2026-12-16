@@ -5,3 +5,5 @@ build/
 __pycache__/
 .state.json
 ops/generated-*
+
+backups/private/
