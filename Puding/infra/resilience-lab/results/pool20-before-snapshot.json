@@ -1,0 +1,83 @@
+{
+  "at": "2026-12-16T10:46:02.549844+00:00",
+  "records": [
+    {
+      "CommandId": "5d72523d-8a38-45a9-a9fa-1705b5f3418e",
+      "InstanceId": "i-088010ca9b8b0f7a6",
+      "InstanceName": "ip-172-31-26-79.ap-southeast-2.compute.internal",
+      "Comment": "",
+      "DocumentName": "AWS-RunShellScript",
+      "DocumentVersion": "$DEFAULT",
+      "RequestedDateTime": "2026-12-16T19:46:01.634000+09:00",
+      "Status": "Success",
+      "StatusDetails": "Success",
+      "StandardOutputUrl": "",
+      "StandardErrorUrl": "",
+      "CommandPlugins": [
+        {
+          "Name": "aws:runShellScript",
+          "Status": "Success",
+          "StatusDetails": "Success",
+          "ResponseCode": 0,
+          "ResponseStartDateTime": "2026-12-16T19:46:01.950000+09:00",
+          "ResponseFinishDateTime": "2026-12-16T19:46:02.111000+09:00",
+          "Output": "hikaricp_connections_active{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 20.0\nhikaricp_connections_pending{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_timeout_total{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nprocess_cpu_usage{application=\"umc-movie\"} 0.04225352112676056\n               total        used        free      shared  buff/cache   available\nMem:             913         605          83           0         224         170\nSwap:              0           0           0\n{\"status\":\"UP\"}",
+          "StandardOutputUrl": "",
+          "StandardErrorUrl": "",
+          "OutputS3Region": "ap-southeast-2",
+          "OutputS3BucketName": "",
+          "OutputS3KeyPrefix": ""
+        }
+      ],
+      "ServiceRole": "",
+      "NotificationConfig": {
+        "NotificationArn": "",
+        "NotificationEvents": [],
+        "NotificationType": ""
+      },
+      "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+      }
+    },
+    {
+      "CommandId": "5d72523d-8a38-45a9-a9fa-1705b5f3418e",
+      "InstanceId": "i-0287acb8e3660622d",
+      "InstanceName": "ip-172-31-39-77.ap-southeast-2.compute.internal",
+      "Comment": "",
+      "DocumentName": "AWS-RunShellScript",
+      "DocumentVersion": "$DEFAULT",
+      "RequestedDateTime": "2026-12-16T19:46:01.628000+09:00",
+      "Status": "Success",
+      "StatusDetails": "Success",
+      "StandardOutputUrl": "",
+      "StandardErrorUrl": "",
+      "CommandPlugins": [
+        {
+          "Name": "aws:runShellScript",
+          "Status": "Success",
+          "StatusDetails": "Success",
+          "ResponseCode": 0,
+          "ResponseStartDateTime": "2026-12-16T19:46:01.825000+09:00",
+          "ResponseFinishDateTime": "2026-12-16T19:46:01.892000+09:00",
+          "Output": "hikaricp_connections_active{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 20.0\nhikaricp_connections_pending{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_timeout_total{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nprocess_cpu_usage{application=\"umc-movie\"} 0.023255813953488372\n               total        used        free      shared  buff/cache   available\nMem:             913         594          94           0         224         179\nSwap:              0           0           0\n{\"status\":\"UP\"}",
+          "StandardOutputUrl": "",
+          "StandardErrorUrl": "",
+          "OutputS3Region": "ap-southeast-2",
+          "OutputS3BucketName": "",
+          "OutputS3KeyPrefix": ""
+        }
+      ],
+      "ServiceRole": "",
+      "NotificationConfig": {
+        "NotificationArn": "",
+        "NotificationEvents": [],
+        "NotificationType": ""
+      },
+      "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+      }
+    }
+  ]
+}

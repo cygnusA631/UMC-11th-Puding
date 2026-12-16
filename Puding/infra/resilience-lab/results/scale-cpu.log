@@ -1,0 +1,3 @@
+{"event":"start","rps":5,"at":"2026-12-16T14:02:55.113Z"}
+{"event":"finished","rps":5,"summary":{"runId":"f3ae07d5-d896-4b44-9b9c-f86e686d6d9f","status":"stopped","startedAt":1797429775113,"finishedAt":1797429782726,"scenarioName":"Spring Boot 5 RPS","totals":{"sent":38,"success":38,"failure":0,"byType":{"network":0,"timeout":0,"server":0,"client":0},"slow":0,"dropped":0},"percentiles":{"p50":187,"p95":353,"p99":396,"max":396,"count":38},"baseline":{"complete":false,"sampleCount":38,"failureRate":0,"clientFailureRate":0,"p95":353},"outages":[],"downtimeMs":0,"warnings":[]}}
+Results: /Users/moongawon/MY_Work/Puding/infra/resilience-lab/results/scale-cpu-2026-12-16T14-02-53.907Z/

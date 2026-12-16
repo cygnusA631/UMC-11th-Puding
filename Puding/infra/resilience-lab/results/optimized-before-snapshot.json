@@ -1,0 +1,83 @@
+{
+  "at": "2026-12-16T10:25:02.632311+00:00",
+  "records": [
+    {
+      "CommandId": "3381534f-f799-481c-aea6-e1ee1f278fdb",
+      "InstanceId": "i-088010ca9b8b0f7a6",
+      "InstanceName": "ip-172-31-26-79.ap-southeast-2.compute.internal",
+      "Comment": "",
+      "DocumentName": "AWS-RunShellScript",
+      "DocumentVersion": "$DEFAULT",
+      "RequestedDateTime": "2026-12-16T19:25:01.722000+09:00",
+      "Status": "Success",
+      "StatusDetails": "Success",
+      "StandardOutputUrl": "",
+      "StandardErrorUrl": "",
+      "CommandPlugins": [
+        {
+          "Name": "aws:runShellScript",
+          "Status": "Success",
+          "StatusDetails": "Success",
+          "ResponseCode": 0,
+          "ResponseStartDateTime": "2026-12-16T19:25:02.100000+09:00",
+          "ResponseFinishDateTime": "2026-12-16T19:25:02.244000+09:00",
+          "Output": "hikaricp_connections{application=\"umc-movie\",pool=\"HikariPool-1\"} 2.0\nhikaricp_connections_acquire_seconds_count{application=\"umc-movie\",pool=\"HikariPool-1\"} 2\nhikaricp_connections_acquire_seconds_sum{application=\"umc-movie\",pool=\"HikariPool-1\"} 9.04063E-4\nhikaricp_connections_acquire_seconds_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 8.92143E-4\nhikaricp_connections_active{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_creation_seconds_count{application=\"umc-movie\",pool=\"HikariPool-1\"} 0\nhikaricp_connections_creation_seconds_sum{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_creation_seconds_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_idle{application=\"umc-movie\",pool=\"HikariPool-1\"} 2.0\nhikaricp_connections_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 20.0\nhikaricp_connections_min{application=\"umc-movie\",pool=\"HikariPool-1\"} 2.0\nhikaricp_connections_pending{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_timeout_total{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_usage_seconds_count{application=\"umc-movie\",pool=\"HikariPool-1\"} 2\nhikaricp_connections_usage_seconds_sum{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.008\nhikaricp_connections_usage_seconds_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.007\njvm_memory_used_bytes{application=\"umc-movie\",area=\"heap\",id=\"Eden Space\"} 6408328.0\njvm_memory_used_bytes{application=\"umc-movie\",area=\"heap\",id=\"Survivor Space\"} 513192.0\njvm_memory_used_bytes{application=\"umc-movie\",area=\"heap\",id=\"Tenured Gen\"} 3.4662384E7\njvm_memory_used_bytes{application=\"umc-movie\",area=\"nonheap\",id=\"CodeHeap 'non-nmethods'\"} 1526784.0\njvm_memory_used_bytes{application=\"umc-movie\",area=\"nonheap\",id=\"CodeHeap 'non-profiled nmethods'\"} 4091904.0\njvm_memory_used_bytes{application=\"umc-movie\",area=\"nonheap\",id=\"CodeHeap 'profiled nmethods'\"} 1.199296E7\njvm_memory_used_bytes{application=\"umc-movie\",area=\"nonheap\",id=\"Compressed Class Space\"} 1.1632936E7\njvm_memory_used_bytes{application=\"umc-movie\",area=\"nonheap\",id=\"Metaspace\"} 8.566288E7\nprocess_cpu_usage{application=\"umc-movie\"} 0.005269100489273617\n               total        used        free      shared  buff/cache   available\nMem:             913         584          87           0         241         190\nSwap:              0           0           0\n{\"status\":\"UP\"}",
+          "StandardOutputUrl": "",
+          "StandardErrorUrl": "",
+          "OutputS3Region": "ap-southeast-2",
+          "OutputS3BucketName": "",
+          "OutputS3KeyPrefix": ""
+        }
+      ],
+      "ServiceRole": "",
+      "NotificationConfig": {
+        "NotificationArn": "",
+        "NotificationEvents": [],
+        "NotificationType": ""
+      },
+      "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+      }
+    },
+    {
+      "CommandId": "3381534f-f799-481c-aea6-e1ee1f278fdb",
+      "InstanceId": "i-0287acb8e3660622d",
+      "InstanceName": "ip-172-31-39-77.ap-southeast-2.compute.internal",
+      "Comment": "",
+      "DocumentName": "AWS-RunShellScript",
+      "DocumentVersion": "$DEFAULT",
+      "RequestedDateTime": "2026-12-16T19:25:01.714000+09:00",
+      "Status": "Success",
+      "StatusDetails": "Success",
+      "StandardOutputUrl": "",
+      "StandardErrorUrl": "",
+      "CommandPlugins": [
+        {
+          "Name": "aws:runShellScript",
+          "Status": "Success",
+          "StatusDetails": "Success",
+          "ResponseCode": 0,
+          "ResponseStartDateTime": "2026-12-16T19:25:01.984000+09:00",
+          "ResponseFinishDateTime": "2026-12-16T19:25:02.062000+09:00",
+          "Output": "hikaricp_connections{application=\"umc-movie\",pool=\"HikariPool-1\"} 2.0\nhikaricp_connections_acquire_seconds_count{application=\"umc-movie\",pool=\"HikariPool-1\"} 2\nhikaricp_connections_acquire_seconds_sum{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.001893925\nhikaricp_connections_acquire_seconds_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.001814335\nhikaricp_connections_active{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_creation_seconds_count{application=\"umc-movie\",pool=\"HikariPool-1\"} 0\nhikaricp_connections_creation_seconds_sum{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_creation_seconds_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_idle{application=\"umc-movie\",pool=\"HikariPool-1\"} 2.0\nhikaricp_connections_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 20.0\nhikaricp_connections_min{application=\"umc-movie\",pool=\"HikariPool-1\"} 2.0\nhikaricp_connections_pending{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_timeout_total{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_usage_seconds_count{application=\"umc-movie\",pool=\"HikariPool-1\"} 2\nhikaricp_connections_usage_seconds_sum{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.009\nhikaricp_connections_usage_seconds_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.007\njvm_memory_used_bytes{application=\"umc-movie\",area=\"heap\",id=\"Eden Space\"} 7840168.0\njvm_memory_used_bytes{application=\"umc-movie\",area=\"heap\",id=\"Survivor Space\"} 538048.0\njvm_memory_used_bytes{application=\"umc-movie\",area=\"heap\",id=\"Tenured Gen\"} 3.4720424E7\njvm_memory_used_bytes{application=\"umc-movie\",area=\"nonheap\",id=\"CodeHeap 'non-nmethods'\"} 1537408.0\njvm_memory_used_bytes{application=\"umc-movie\",area=\"nonheap\",id=\"CodeHeap 'non-profiled nmethods'\"} 4438144.0\njvm_memory_used_bytes{application=\"umc-movie\",area=\"nonheap\",id=\"CodeHeap 'profiled nmethods'\"} 1.3012992E7\njvm_memory_used_bytes{application=\"umc-movie\",area=\"nonheap\",id=\"Compressed Class Space\"} 1.161532E7\njvm_memory_used_bytes{application=\"umc-movie\",area=\"nonheap\",id=\"Metaspace\"} 8.5973728E7\nprocess_cpu_usage{application=\"umc-movie\"} 0.0027522935779816515\n               total        used        free      shared  buff/cache   available\nMem:             913         581         103           0         228         192\nSwap:              0           0           0\n{\"status\":\"UP\"}",
+          "StandardOutputUrl": "",
+          "StandardErrorUrl": "",
+          "OutputS3Region": "ap-southeast-2",
+          "OutputS3BucketName": "",
+          "OutputS3KeyPrefix": ""
+        }
+      ],
+      "ServiceRole": "",
+      "NotificationConfig": {
+        "NotificationArn": "",
+        "NotificationEvents": [],
+        "NotificationType": ""
+      },
+      "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+      }
+    }
+  ]
+}

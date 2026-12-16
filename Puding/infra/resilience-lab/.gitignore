@@ -1,0 +1,7 @@
+.gradle/
+build/
+.env*
+*.pem
+__pycache__/
+.state.json
+ops/generated-*

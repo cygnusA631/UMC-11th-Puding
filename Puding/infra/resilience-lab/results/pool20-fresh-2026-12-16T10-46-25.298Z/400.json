@@ -1,0 +1,426 @@
+{
+  "scenario": {
+    "name": "Spring Boot 400 RPS",
+    "target": {
+      "url": "http://umc-alb-966953546.ap-southeast-2.elb.amazonaws.com/movie-records",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <REDACTED>"
+      },
+      "body": "{\"movieId\":{{counter}},\"score\":5,\"comment\":\"workbook-load\",\"addToFavorites\":true}",
+      "timeoutMs": 5000
+    },
+    "success": {
+      "statusCodes": [
+        201
+      ]
+    },
+    "load": {
+      "rps": 400,
+      "durationSec": 20
+    },
+    "analysis": {
+      "slowThresholdMs": 1000,
+      "baselineSec": 8,
+      "minConsecutiveFailures": 3
+    }
+  },
+  "summary": {
+    "runId": "b18fa684-92e1-4ea8-bff7-d3dc9c5339cb",
+    "status": "finished",
+    "startedAt": 1797417986532,
+    "finishedAt": 1797418006728,
+    "scenarioName": "Spring Boot 400 RPS",
+    "totals": {
+      "sent": 7987,
+      "success": 7987,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 3,
+      "dropped": 13
+    },
+    "percentiles": {
+      "p50": 191,
+      "p95": 438,
+      "p99": 706,
+      "max": 1422,
+      "count": 7987
+    },
+    "baseline": {
+      "complete": true,
+      "sampleCount": 3192,
+      "failureRate": 0,
+      "clientFailureRate": 0,
+      "p95": 423
+    },
+    "outages": [],
+    "downtimeMs": 0,
+    "warnings": []
+  },
+  "buckets": [
+    {
+      "tsSec": 1797417986,
+      "sent": 187,
+      "success": 187,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 438,
+      "p95": 676,
+      "p99": 713,
+      "maxMs": 720
+    },
+    {
+      "tsSec": 1797417987,
+      "sent": 400,
+      "success": 400,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 3,
+      "p50": 219,
+      "p95": 677,
+      "p99": 739,
+      "maxMs": 1422
+    },
+    {
+      "tsSec": 1797417988,
+      "sent": 400,
+      "success": 400,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 216,
+      "p95": 297,
+      "p99": 687,
+      "maxMs": 716
+    },
+    {
+      "tsSec": 1797417989,
+      "sent": 390,
+      "success": 390,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 209,
+      "p95": 332,
+      "p99": 405,
+      "maxMs": 413
+    },
+    {
+      "tsSec": 1797417990,
+      "sent": 400,
+      "success": 400,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 188,
+      "p95": 299,
+      "p99": 323,
+      "maxMs": 404
+    },
+    {
+      "tsSec": 1797417991,
+      "sent": 400,
+      "success": 400,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 183,
+      "p95": 268,
+      "p99": 299,
+      "maxMs": 321
+    },
+    {
+      "tsSec": 1797417992,
+      "sent": 400,
+      "success": 400,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 183,
+      "p95": 263,
+      "p99": 280,
+      "maxMs": 290
+    },
+    {
+      "tsSec": 1797417993,
+      "sent": 399,
+      "success": 399,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 184,
+      "p95": 257,
+      "p99": 275,
+      "maxMs": 298
+    },
+    {
+      "tsSec": 1797417994,
+      "sent": 401,
+      "success": 401,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 186,
+      "p95": 314,
+      "p99": 353,
+      "maxMs": 383
+    },
+    {
+      "tsSec": 1797417995,
+      "sent": 401,
+      "success": 401,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 182,
+      "p95": 279,
+      "p99": 304,
+      "maxMs": 317
+    },
+    {
+      "tsSec": 1797417996,
+      "sent": 399,
+      "success": 399,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 178,
+      "p95": 257,
+      "p99": 276,
+      "maxMs": 287
+    },
+    {
+      "tsSec": 1797417997,
+      "sent": 399,
+      "success": 399,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 185,
+      "p95": 286,
+      "p99": 302,
+      "maxMs": 312
+    },
+    {
+      "tsSec": 1797417998,
+      "sent": 400,
+      "success": 400,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 184,
+      "p95": 348,
+      "p99": 384,
+      "maxMs": 403
+    },
+    {
+      "tsSec": 1797417999,
+      "sent": 400,
+      "success": 400,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 180,
+      "p95": 265,
+      "p99": 284,
+      "maxMs": 300
+    },
+    {
+      "tsSec": 1797418000,
+      "sent": 398,
+      "success": 398,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 178,
+      "p95": 261,
+      "p99": 287,
+      "maxMs": 303
+    },
+    {
+      "tsSec": 1797418001,
+      "sent": 401,
+      "success": 401,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 179,
+      "p95": 269,
+      "p99": 290,
+      "maxMs": 324
+    },
+    {
+      "tsSec": 1797418002,
+      "sent": 399,
+      "success": 399,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 183,
+      "p95": 268,
+      "p99": 295,
+      "maxMs": 317
+    },
+    {
+      "tsSec": 1797418003,
+      "sent": 400,
+      "success": 400,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 177,
+      "p95": 255,
+      "p99": 272,
+      "maxMs": 298
+    },
+    {
+      "tsSec": 1797418004,
+      "sent": 401,
+      "success": 401,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 191,
+      "p95": 779,
+      "p99": 811,
+      "maxMs": 820
+    },
+    {
+      "tsSec": 1797418005,
+      "sent": 400,
+      "success": 400,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 275,
+      "p95": 697,
+      "p99": 738,
+      "maxMs": 786
+    },
+    {
+      "tsSec": 1797418006,
+      "sent": 212,
+      "success": 212,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 173,
+      "p95": 221,
+      "p99": 240,
+      "maxMs": 247
+    }
+  ],
+  "successRps": 399.35
+}

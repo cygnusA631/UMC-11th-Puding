@@ -1,0 +1,205 @@
+{
+  "scenario": {
+    "name": "Spring Boot 5 RPS",
+    "target": {
+      "url": "http://umc-alb-966953546.ap-southeast-2.elb.amazonaws.com/movie-records",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <REDACTED>"
+      },
+      "body": "{\"movieId\":{{counter}},\"score\":5,\"comment\":\"workbook-load\",\"addToFavorites\":true}",
+      "timeoutMs": 5000
+    },
+    "success": {
+      "statusCodes": [
+        201
+      ]
+    },
+    "load": {
+      "rps": 5,
+      "durationSec": 600
+    },
+    "analysis": {
+      "slowThresholdMs": 1000,
+      "baselineSec": 8,
+      "minConsecutiveFailures": 3
+    }
+  },
+  "summary": {
+    "runId": "f3ae07d5-d896-4b44-9b9c-f86e686d6d9f",
+    "status": "stopped",
+    "startedAt": 1797429775113,
+    "finishedAt": 1797429782726,
+    "scenarioName": "Spring Boot 5 RPS",
+    "totals": {
+      "sent": 38,
+      "success": 38,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "dropped": 0
+    },
+    "percentiles": {
+      "p50": 187,
+      "p95": 353,
+      "p99": 396,
+      "max": 396,
+      "count": 38
+    },
+    "baseline": {
+      "complete": false,
+      "sampleCount": 38,
+      "failureRate": 0,
+      "clientFailureRate": 0,
+      "p95": 353
+    },
+    "outages": [],
+    "downtimeMs": 0,
+    "warnings": []
+  },
+  "buckets": [
+    {
+      "tsSec": 1797429775,
+      "sent": 5,
+      "success": 5,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 169,
+      "p95": 396,
+      "p99": 396,
+      "maxMs": 396
+    },
+    {
+      "tsSec": 1797429776,
+      "sent": 5,
+      "success": 5,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 189,
+      "p95": 240,
+      "p99": 240,
+      "maxMs": 240
+    },
+    {
+      "tsSec": 1797429777,
+      "sent": 5,
+      "success": 5,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 166,
+      "p95": 245,
+      "p99": 245,
+      "maxMs": 245
+    },
+    {
+      "tsSec": 1797429778,
+      "sent": 5,
+      "success": 5,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 167,
+      "p95": 187,
+      "p99": 187,
+      "maxMs": 187
+    },
+    {
+      "tsSec": 1797429779,
+      "sent": 5,
+      "success": 5,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 188,
+      "p95": 238,
+      "p99": 238,
+      "maxMs": 238
+    },
+    {
+      "tsSec": 1797429780,
+      "sent": 5,
+      "success": 5,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 206,
+      "p95": 330,
+      "p99": 330,
+      "maxMs": 330
+    },
+    {
+      "tsSec": 1797429781,
+      "sent": 5,
+      "success": 5,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 234,
+      "p95": 318,
+      "p99": 318,
+      "maxMs": 318
+    },
+    {
+      "tsSec": 1797429782,
+      "sent": 3,
+      "success": 3,
+      "failure": 0,
+      "byType": {
+        "network": 0,
+        "timeout": 0,
+        "server": 0,
+        "client": 0
+      },
+      "slow": 0,
+      "p50": 222,
+      "p95": 234,
+      "p99": 234,
+      "maxMs": 234
+    }
+  ],
+  "successRps": 0.06333333333333334
+}

@@ -1,0 +1,18 @@
+node:internal/deps/undici/undici:13510
+      Error.captureStackTrace(err);
+            ^
+
+TypeError: fetch failed
+    at node:internal/deps/undici/undici:13510:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async post (file:///Users/moongawon/MY_Work/Puding/infra/resilience-lab/load-test.mjs:29:13)
+    at async file:///Users/moongawon/MY_Work/Puding/infra/resilience-lab/load-test.mjs:36:3 {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted addresses: 13.211.35.7:80, 15.135.42.211:80, 15.134.44.205:80, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:2602:28)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:2583:11)
+      at process.processImmediate (node:internal/timers:485:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+
+Node.js v22.19.0

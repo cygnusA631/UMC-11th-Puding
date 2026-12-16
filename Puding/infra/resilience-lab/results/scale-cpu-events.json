@@ -1,0 +1,26 @@
+[
+  {
+    "at": "2026-12-16T14:02:55.751824+00:00",
+    "desired": 2,
+    "instances": [
+      {
+        "id": "i-0287acb8e3660622d",
+        "state": "InService"
+      },
+      {
+        "id": "i-088010ca9b8b0f7a6",
+        "state": "InService"
+      }
+    ],
+    "targets": [
+      {
+        "id": "i-0287acb8e3660622d",
+        "state": "healthy"
+      },
+      {
+        "id": "i-088010ca9b8b0f7a6",
+        "state": "healthy"
+      }
+    ]
+  }
+]

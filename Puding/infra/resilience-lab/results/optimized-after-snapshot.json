@@ -1,0 +1,83 @@
+{
+  "at": "2026-12-16T14:02:54.770812+00:00",
+  "records": [
+    {
+      "CommandId": "c799b619-57c5-4c6f-9a5b-b07b9db9830f",
+      "InstanceId": "i-088010ca9b8b0f7a6",
+      "InstanceName": "ip-172-31-26-79.ap-southeast-2.compute.internal",
+      "Comment": "",
+      "DocumentName": "AWS-RunShellScript",
+      "DocumentVersion": "$DEFAULT",
+      "RequestedDateTime": "2026-12-16T23:02:53.806000+09:00",
+      "Status": "Success",
+      "StatusDetails": "Success",
+      "StandardOutputUrl": "",
+      "StandardErrorUrl": "",
+      "CommandPlugins": [
+        {
+          "Name": "aws:runShellScript",
+          "Status": "Success",
+          "StatusDetails": "Success",
+          "ResponseCode": 0,
+          "ResponseStartDateTime": "2026-12-16T23:02:54.080000+09:00",
+          "ResponseFinishDateTime": "2026-12-16T23:02:54.171000+09:00",
+          "Output": "hikaricp_connections_active{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 20.0\nhikaricp_connections_pending{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_timeout_total{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhttp_server_requests_seconds_count{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\"} 19895\nhttp_server_requests_seconds_sum{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\"} 222.316825103\nprocess_cpu_usage{application=\"umc-movie\"} 0.0018115942028985507\n               total        used        free      shared  buff/cache   available\nMem:             913         696          68           0         148          79\nSwap:              0           0           0\n{\"status\":\"UP\"}",
+          "StandardOutputUrl": "",
+          "StandardErrorUrl": "",
+          "OutputS3Region": "ap-southeast-2",
+          "OutputS3BucketName": "",
+          "OutputS3KeyPrefix": ""
+        }
+      ],
+      "ServiceRole": "",
+      "NotificationConfig": {
+        "NotificationArn": "",
+        "NotificationEvents": [],
+        "NotificationType": ""
+      },
+      "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+      }
+    },
+    {
+      "CommandId": "c799b619-57c5-4c6f-9a5b-b07b9db9830f",
+      "InstanceId": "i-0287acb8e3660622d",
+      "InstanceName": "ip-172-31-39-77.ap-southeast-2.compute.internal",
+      "Comment": "",
+      "DocumentName": "AWS-RunShellScript",
+      "DocumentVersion": "$DEFAULT",
+      "RequestedDateTime": "2026-12-16T23:02:53.798000+09:00",
+      "Status": "Success",
+      "StatusDetails": "Success",
+      "StandardOutputUrl": "",
+      "StandardErrorUrl": "",
+      "CommandPlugins": [
+        {
+          "Name": "aws:runShellScript",
+          "Status": "Success",
+          "StatusDetails": "Success",
+          "ResponseCode": 0,
+          "ResponseStartDateTime": "2026-12-16T23:02:54.021000+09:00",
+          "ResponseFinishDateTime": "2026-12-16T23:02:54.088000+09:00",
+          "Output": "hikaricp_connections_active{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 20.0\nhikaricp_connections_pending{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_timeout_total{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhttp_server_requests_seconds_count{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\"} 19895\nhttp_server_requests_seconds_sum{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\"} 311.059780969\nprocess_cpu_usage{application=\"umc-movie\"} 0.10922041946972694\n               total        used        free      shared  buff/cache   available\nMem:             913         704          58           0         149          69\nSwap:              0           0           0\n{\"status\":\"UP\"}",
+          "StandardOutputUrl": "",
+          "StandardErrorUrl": "",
+          "OutputS3Region": "ap-southeast-2",
+          "OutputS3BucketName": "",
+          "OutputS3KeyPrefix": ""
+        }
+      ],
+      "ServiceRole": "",
+      "NotificationConfig": {
+        "NotificationArn": "",
+        "NotificationEvents": [],
+        "NotificationType": ""
+      },
+      "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "at": "2026-12-16T10:22:39.810850+00:00",
+  "records": [
+    {
+      "CommandId": "dad6b6eb-996b-4044-8ed6-ba3f91b40443",
+      "InstanceId": "i-088010ca9b8b0f7a6",
+      "InstanceName": "ip-172-31-26-79.ap-southeast-2.compute.internal",
+      "Comment": "",
+      "DocumentName": "AWS-RunShellScript",
+      "DocumentVersion": "$DEFAULT",
+      "RequestedDateTime": "2026-12-16T19:22:38.793000+09:00",
+      "Status": "Success",
+      "StatusDetails": "Success",
+      "StandardOutputUrl": "",
+      "StandardErrorUrl": "",
+      "CommandPlugins": [
+        {
+          "Name": "aws:runShellScript",
+          "Status": "Success",
+          "StatusDetails": "Success",
+          "ResponseCode": 0,
+          "ResponseStartDateTime": "2026-12-16T19:22:39.001000+09:00",
+          "ResponseFinishDateTime": "2026-12-16T19:22:39.063000+09:00",
+          "Output": "hikaricp_connections{application=\"umc-movie\",pool=\"HikariPool-1\"} 20.0\nhikaricp_connections_acquire_seconds_count{application=\"umc-movie\",pool=\"HikariPool-1\"} 3028\nhikaricp_connections_acquire_seconds_sum{application=\"umc-movie\",pool=\"HikariPool-1\"} 284.29271856\nhikaricp_connections_acquire_seconds_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.001604556\nhikaricp_connections_active{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_creation_seconds_count{application=\"umc-movie\",pool=\"HikariPool-1\"} 18\nhikaricp_connections_creation_seconds_sum{application=\"umc-movie\",pool=\"HikariPool-1\"} 2.835\nhikaricp_connections_creation_seconds_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_idle{application=\"umc-movie\",pool=\"HikariPool-1\"} 20.0\nhikaricp_connections_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 20.0\nhikaricp_connections_min{application=\"umc-movie\",pool=\"HikariPool-1\"} 2.0\nhikaricp_connections_pending{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_timeout_total{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_usage_seconds_count{application=\"umc-movie\",pool=\"HikariPool-1\"} 3028\nhikaricp_connections_usage_seconds_sum{application=\"umc-movie\",pool=\"HikariPool-1\"} 140.691\nhikaricp_connections_usage_seconds_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.142\nhttp_server_requests_seconds_bucket{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\",le=\"0.001\"} 0\nhttp_server_requests_seconds_bucket{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\",le=\"0.001048576\"} 0\nhttp_server_requests_seconds_bucket{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\",le=\"0.001398101\"} 0\nhttp_server_requests_seconds_bucket{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\",le=\"0.001747626\"} 0\nhttp_server_requests_seconds_bucket{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\",le=\"0.002097151\"} 0\nhttp_server_requests_seconds_bucket{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\",le=\"0.002446676\"} 0\nhttp_server_requests_seconds_bucket{application=\"umc-\n---Output truncated---",
+          "StandardOutputUrl": "",
+          "StandardErrorUrl": "",
+          "OutputS3Region": "ap-southeast-2",
+          "OutputS3BucketName": "",
+          "OutputS3KeyPrefix": ""
+        }
+      ],
+      "ServiceRole": "",
+      "NotificationConfig": {
+        "NotificationArn": "",
+        "NotificationEvents": [],
+        "NotificationType": ""
+      },
+      "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+      }
+    },
+    {
+      "CommandId": "dad6b6eb-996b-4044-8ed6-ba3f91b40443",
+      "InstanceId": "i-0287acb8e3660622d",
+      "InstanceName": "ip-172-31-39-77.ap-southeast-2.compute.internal",
+      "Comment": "",
+      "DocumentName": "AWS-RunShellScript",
+      "DocumentVersion": "$DEFAULT",
+      "RequestedDateTime": "2026-12-16T19:22:38.787000+09:00",
+      "Status": "Success",
+      "StatusDetails": "Success",
+      "StandardOutputUrl": "",
+      "StandardErrorUrl": "",
+      "CommandPlugins": [
+        {
+          "Name": "aws:runShellScript",
+          "Status": "Success",
+          "StatusDetails": "Success",
+          "ResponseCode": 0,
+          "ResponseStartDateTime": "2026-12-16T19:22:38.949000+09:00",
+          "ResponseFinishDateTime": "2026-12-16T19:22:39.008000+09:00",
+          "Output": "hikaricp_connections{application=\"umc-movie\",pool=\"HikariPool-1\"} 20.0\nhikaricp_connections_acquire_seconds_count{application=\"umc-movie\",pool=\"HikariPool-1\"} 3027\nhikaricp_connections_acquire_seconds_sum{application=\"umc-movie\",pool=\"HikariPool-1\"} 169.630075438\nhikaricp_connections_acquire_seconds_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.003024052\nhikaricp_connections_active{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_creation_seconds_count{application=\"umc-movie\",pool=\"HikariPool-1\"} 18\nhikaricp_connections_creation_seconds_sum{application=\"umc-movie\",pool=\"HikariPool-1\"} 2.458\nhikaricp_connections_creation_seconds_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_idle{application=\"umc-movie\",pool=\"HikariPool-1\"} 20.0\nhikaricp_connections_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 20.0\nhikaricp_connections_min{application=\"umc-movie\",pool=\"HikariPool-1\"} 2.0\nhikaricp_connections_pending{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_timeout_total{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.0\nhikaricp_connections_usage_seconds_count{application=\"umc-movie\",pool=\"HikariPool-1\"} 3027\nhikaricp_connections_usage_seconds_sum{application=\"umc-movie\",pool=\"HikariPool-1\"} 119.29\nhikaricp_connections_usage_seconds_max{application=\"umc-movie\",pool=\"HikariPool-1\"} 0.09\nhttp_server_requests_seconds_bucket{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\",le=\"0.001\"} 0\nhttp_server_requests_seconds_bucket{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\",le=\"0.001048576\"} 0\nhttp_server_requests_seconds_bucket{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\",le=\"0.001398101\"} 0\nhttp_server_requests_seconds_bucket{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\",le=\"0.001747626\"} 0\nhttp_server_requests_seconds_bucket{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\",le=\"0.002097151\"} 0\nhttp_server_requests_seconds_bucket{application=\"umc-movie\",error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/movie-records\",le=\"0.002446676\"} 0\nhttp_server_requests_seconds_bucket{application=\"umc-m\n---Output truncated---",
+          "StandardOutputUrl": "",
+          "StandardErrorUrl": "",
+          "OutputS3Region": "ap-southeast-2",
+          "OutputS3BucketName": "",
+          "OutputS3KeyPrefix": ""
+        }
+      ],
+      "ServiceRole": "",
+      "NotificationConfig": {
+        "NotificationArn": "",
+        "NotificationEvents": [],
+        "NotificationType": ""
+      },
+      "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+      }
+    }
+  ]
+}

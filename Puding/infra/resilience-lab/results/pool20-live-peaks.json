@@ -1,0 +1,80 @@
+[
+  {
+    "CommandId": "0d6c1fc9-e14f-4cf8-b77f-c39912f47485",
+    "InstanceId": "i-088010ca9b8b0f7a6",
+    "InstanceName": "ip-172-31-26-79.ap-southeast-2.compute.internal",
+    "Comment": "",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "RequestedDateTime": "2026-12-16T19:45:51.659000+09:00",
+    "Status": "Success",
+    "StatusDetails": "Success",
+    "StandardOutputUrl": "",
+    "StandardErrorUrl": "",
+    "CommandPlugins": [
+      {
+        "Name": "aws:runShellScript",
+        "Status": "Success",
+        "StatusDetails": "Success",
+        "ResponseCode": 0,
+        "ResponseStartDateTime": "2026-12-16T19:45:51.947000+09:00",
+        "ResponseFinishDateTime": "2026-12-16T19:47:35.308000+09:00",
+        "Output": "{\"hikaricp_connections_active\": 20.0, \"hikaricp_connections_pending\": 56.0, \"hikaricp_connections_timeout_total\": 0, \"process_cpu_usage\": 1.0}\n",
+        "StandardOutputUrl": "",
+        "StandardErrorUrl": "",
+        "OutputS3Region": "ap-southeast-2",
+        "OutputS3BucketName": "",
+        "OutputS3KeyPrefix": ""
+      }
+    ],
+    "ServiceRole": "",
+    "NotificationConfig": {
+      "NotificationArn": "",
+      "NotificationEvents": [],
+      "NotificationType": ""
+    },
+    "CloudWatchOutputConfig": {
+      "CloudWatchLogGroupName": "",
+      "CloudWatchOutputEnabled": false
+    }
+  },
+  {
+    "CommandId": "0d6c1fc9-e14f-4cf8-b77f-c39912f47485",
+    "InstanceId": "i-0287acb8e3660622d",
+    "InstanceName": "ip-172-31-39-77.ap-southeast-2.compute.internal",
+    "Comment": "",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "RequestedDateTime": "2026-12-16T19:45:51.651000+09:00",
+    "Status": "Success",
+    "StatusDetails": "Success",
+    "StandardOutputUrl": "",
+    "StandardErrorUrl": "",
+    "CommandPlugins": [
+      {
+        "Name": "aws:runShellScript",
+        "Status": "Success",
+        "StatusDetails": "Success",
+        "ResponseCode": 0,
+        "ResponseStartDateTime": "2026-12-16T19:45:51.810000+09:00",
+        "ResponseFinishDateTime": "2026-12-16T19:47:34.619000+09:00",
+        "Output": "{\"hikaricp_connections_active\": 20.0, \"hikaricp_connections_pending\": 38.0, \"hikaricp_connections_timeout_total\": 0, \"process_cpu_usage\": 0.9952153110047848}\n",
+        "StandardOutputUrl": "",
+        "StandardErrorUrl": "",
+        "OutputS3Region": "ap-southeast-2",
+        "OutputS3BucketName": "",
+        "OutputS3KeyPrefix": ""
+      }
+    ],
+    "ServiceRole": "",
+    "NotificationConfig": {
+      "NotificationArn": "",
+      "NotificationEvents": [],
+      "NotificationType": ""
+    },
+    "CloudWatchOutputConfig": {
+      "CloudWatchLogGroupName": "",
+      "CloudWatchOutputEnabled": false
+    }
+  }
+]

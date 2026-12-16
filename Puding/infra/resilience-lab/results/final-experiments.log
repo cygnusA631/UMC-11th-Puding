@@ -1,0 +1,19 @@
+{"event":"start","rps":200,"at":"2026-12-16T14:01:22.790Z"}
+{"event":"finished","rps":200,"summary":{"runId":"e8eabbb4-58dc-465b-80bf-0914f46001e3","status":"finished","startedAt":1797429682791,"finishedAt":1797429703180,"scenarioName":"Spring Boot 200 RPS","totals":{"sent":3999,"success":3999,"failure":0,"byType":{"network":0,"timeout":0,"server":0,"client":0},"slow":46,"dropped":1},"percentiles":{"p50":186,"p95":595,"p99":1028,"max":2366,"count":3999},"baseline":{"complete":true,"sampleCount":1601,"failureRate":0,"clientFailureRate":0,"p95":797},"outages":[],"downtimeMs":0,"warnings":[]}}
+Results: /Users/moongawon/MY_Work/Puding/infra/resilience-lab/results/optimized-fresh-2026-12-16T14-01-20.601Z/
+{"event":"start","rps":400,"at":"2026-12-16T14:01:44.411Z"}
+{"event":"finished","rps":400,"summary":{"runId":"71776b02-0c08-4a0c-8456-f2a2bdd54497","status":"finished","startedAt":1797429704412,"finishedAt":1797429725005,"scenarioName":"Spring Boot 400 RPS","totals":{"sent":7994,"success":7994,"failure":0,"byType":{"network":0,"timeout":0,"server":0,"client":0},"slow":5,"dropped":6},"percentiles":{"p50":186,"p95":600,"p99":793,"max":1604,"count":7994},"baseline":{"complete":true,"sampleCount":3197,"failureRate":0,"clientFailureRate":0,"p95":434},"outages":[],"downtimeMs":0,"warnings":[]}}
+Results: /Users/moongawon/MY_Work/Puding/infra/resilience-lab/results/optimized-fresh-2026-12-16T14-01-43.242Z/
+{"event":"start","rps":600,"at":"2026-12-16T14:02:06.235Z"}
+{"event":"finished","rps":600,"summary":{"runId":"f54db7d1-2049-4242-832d-1daa17c8952f","status":"finished","startedAt":1797429726235,"finishedAt":1797429746414,"scenarioName":"Spring Boot 600 RPS","totals":{"sent":11958,"success":11958,"failure":0,"byType":{"network":0,"timeout":0,"server":0,"client":0},"slow":1214,"dropped":42},"percentiles":{"p50":193,"p95":1493,"p99":1819,"max":2272,"count":11958},"baseline":{"complete":true,"sampleCount":4771,"failureRate":0,"clientFailureRate":0,"p95":1694},"outages":[],"downtimeMs":0,"warnings":[]}}
+Results: /Users/moongawon/MY_Work/Puding/infra/resilience-lab/results/optimized-fresh-2026-12-16T14-02-05.072Z/
+{"event":"start","rps":800,"at":"2026-12-16T14:02:27.793Z"}
+{"event":"finished","rps":800,"summary":{"runId":"33961649-03f3-4512-be9b-90342c3b9302","status":"finished","startedAt":1797429747793,"finishedAt":1797429767970,"scenarioName":"Spring Boot 800 RPS","totals":{"sent":15835,"success":15835,"failure":0,"byType":{"network":0,"timeout":0,"server":0,"client":0},"slow":920,"dropped":165},"percentiles":{"p50":186,"p95":1081,"p99":1366,"max":1684,"count":15835},"baseline":{"complete":true,"sampleCount":6313,"failureRate":0,"clientFailureRate":0,"p95":1263},"outages":[],"downtimeMs":0,"warnings":[]}}
+Results: /Users/moongawon/MY_Work/Puding/infra/resilience-lab/results/optimized-fresh-2026-12-16T14-02-26.482Z/
+CPU 60%, memory 85% (baseline already above 70%), ASG max 3
+{"at": "2026-12-16T14:02:55.751824+00:00", "desired": 2, "instances": [{"id": "i-0287acb8e3660622d", "state": "InService"}, {"id": "i-088010ca9b8b0f7a6", "state": "InService"}], "targets": [{"id": "i-0287acb8e3660622d", "state": "healthy"}, {"id": "i-088010ca9b8b0f7a6", "state": "healthy"}]}
+Traceback (most recent call last):
+  File "/Users/moongawon/MY_Work/Puding/infra/resilience-lab/ops/autoscale_experiment.py", line 23, in <module>
+    time.sleep(25)
+    ~~~~~~~~~~^^^^
+KeyboardInterrupt

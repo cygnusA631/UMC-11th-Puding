@@ -1,0 +1,3 @@
+{"event":"start","rps":600,"at":"2026-12-16T10:44:11.173Z"}
+{"event":"finished","rps":600,"summary":{"runId":"0f66b0e9-cc89-4148-bc55-adbced41b9bc","status":"finished","startedAt":1797417851173,"finishedAt":1797417871389,"scenarioName":"Spring Boot 600 RPS","totals":{"sent":11954,"success":11954,"failure":0,"byType":{"network":0,"timeout":0,"server":0,"client":0},"slow":4,"dropped":46},"percentiles":{"p50":199,"p95":330,"p99":475,"max":1209,"count":11954},"baseline":{"complete":true,"sampleCount":4788,"failureRate":0,"clientFailureRate":0,"p95":398},"outages":[],"downtimeMs":0,"warnings":[]}}
+Results: /Users/moongawon/MY_Work/Puding/infra/resilience-lab/results/baseline-fresh-2026-12-16T10-44-10.037Z/
