@@ -1,0 +1,12 @@
+{
+  "rds": {
+    "id": "umc-mysql",
+    "state": "stopped",
+    "automaticRestart": "2026-12-23T15:55:05.333000+00:00"
+  },
+  "ec2": {
+    "id": "i-0a25ec8fd357f6403",
+    "state": "stopped"
+  },
+  "temporaryS3BackupDeleted": true
+}

@@ -21,3 +21,5 @@ EC2 관련 JSON은 `/opt/movie`와 `movie.service`의 선택 파일 백업이다
 ## 백업 검증 결과
 
 2026-12-17 원본 JSON에는 회원1,535건, 평점326,641건, 즐겨찾기326,642건이 포함된다. 공개 JSON의 행 수·파일별 SHA-256·member_id 참조 관계·민감정보 제거를 검증했다. `python3 ops/validate_public_backup.py`로 재검증할 수 있다. 원본 압축 JSON은 약3.5MiB, GitHub용 분할 JSON은 약86MiB다.
+
+백업 후 EC2와 RDS가 모두 stopped인 것을 확인했다. `2026-12-17/shutdown-status.json`에 최종 상태를 남겼다. RDS 자동 재시작 예정은2026-12-24 00:55경(KST)으로 갱신됐다. 중지 후에도 DB와 EBS 저장 비용은 남는다.
